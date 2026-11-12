@@ -1,0 +1,11 @@
+---
+// Success and error messages shared by the forms. Hidden until the script shows one.
+interface Props { successTitle: string; successText: string; errorTitle: string; errorText: string }
+const { successTitle, successText, errorTitle, errorText } = Astro.props;
+---
+<div data-status="success" hidden role="status" tabindex="-1" class="rounded-[10px] border-2 border-leaf bg-leaf-soft px-5 py-4 text-ink">
+  <strong class="block">{successTitle}</strong>{successText}
+</div>
+<div data-status="error" hidden role="alert" class="rounded-[10px] border-2 border-orange bg-orange-soft px-5 py-4 text-ink">
+  <strong class="block">{errorTitle}</strong>{errorText}
+</div>

@@ -1,0 +1,35 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import { t, href, getLang, langPaths } from '@/i18n/ui';
+import { scholarshipCards } from '@/data/site';
+
+export const getStaticPaths = langPaths;
+const lang = getLang(Astro.params.lang);
+const s = (key: string) => t(lang, `view_scholarships.${key}`);
+---
+<Base lang={lang} path="/scholarships" title={s('title')}>
+  <PageHero title={s('title')} image="/images/scholarships-hero.jpg" />
+  <div class="wrap py-14">
+    <p class="mx-auto mb-10 max-w-[70ch] text-center text-lg">{s('description')}</p>
+    <ul class="grid gap-6 md:grid-cols-3">
+      {scholarshipCards.map((card) => (
+        <li class="flex flex-col overflow-hidden rounded-[14px] border border-line bg-white">
+          <img src={card.image} alt="" loading="lazy" class="aspect-[3/2] w-full object-cover" />
+          <div class="flex flex-1 flex-col items-start gap-4 p-6">
+            <h2 class="text-xl">{s(card.title)}</h2>
+            {card.text.map((key) => <p class="whitespace-pre-line">{s(key)}</p>)}
+            <a href={card.apply} target="_blank" rel="noopener" class="btn btn-primary mt-auto">{t(lang, 'apply_now')}</a>
+            {card.interestList && (
+              <p>{s('gardiner_scholarship_description2')} <a href={card.interestList} target="_blank" rel="noopener">{s('click_here')}</a></p>
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
+    <div class="mt-12 flex flex-col items-center gap-5 text-center">
+      <p class="max-w-[70ch] text-xl font-semibold text-ink">{s('text_bottom')}</p>
+      <a href={href(lang, '/contact')} class="btn btn-primary">{t(lang, 'menu.ContactUs')}</a>
+    </div>
+  </div>
+</Base>

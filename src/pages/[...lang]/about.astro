@@ -1,0 +1,45 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import { t, href, getLang, langPaths } from '@/i18n/ui';
+import { site } from '@/data/site';
+
+export const getStaticPaths = langPaths;
+const lang = getLang(Astro.params.lang);
+const items = [1, 2, 3, 4, 5, 6, 7, 8];
+---
+<Base lang={lang} path="/about" title={t(lang, 'menu.AboutUs')}>
+  <PageHero title={t(lang, 'view_about.title')} image="/images/about-hero.jpg" />
+  <div class="wrap py-14">
+    <div class="grid items-start gap-10 md:grid-cols-[220px_1fr]">
+      <img src="/images/eureka-logo.png" alt="" width="250" height="91" class="h-auto w-[220px]" />
+      <div class="prose-eureka">
+        <p>{t(lang, 'view_about.first_paragraph')}</p>
+        <p>{t(lang, 'view_about.second_paragraph')}</p>
+        <a href={href(lang, '/contact')} class="btn btn-primary">{t(lang, 'learn_more')}</a>
+      </div>
+    </div>
+
+    <div class="prose-eureka">
+      <h2>{t(lang, 'view_about.missconduct_title')}</h2>
+      <p>{t(lang, 'view_about.missconduct_first_paragraph')}</p>
+      <p>{t(lang, 'view_about.missconduct_second_paragraph')}</p>
+      <ul class="font-semibold text-ink">
+        {items.map((n) => <li>{t(lang, `view_about.missconduct_item_${n}`)}</li>)}
+      </ul>
+      <p>{t(lang, 'view_about.missconduct_third_paragraph')} <strong class="text-ink">{t(lang, 'view_about.missconduct_fourth_paragraph')}</strong></p>
+      <p>{t(lang, 'view_about.missconduct_fifth_paragraph')}</p>
+      <dl class="card mb-5 grid max-w-md grid-cols-[auto_1fr] gap-x-4 gap-y-1">
+        <dt class="font-bold text-ink">{t(lang, 'view_about.name')}:</dt><dd>{site.misconductContact.name}</dd>
+        <dt class="font-bold text-ink">{t(lang, 'view_about.title_2')}:</dt><dd>{site.misconductContact.title}</dd>
+        <dt class="font-bold text-ink">{t(lang, 'view_about.phone')}:</dt><dd>{site.misconductContact.phone}</dd>
+      </dl>
+
+      <h2>{t(lang, 'view_about.conduct_title')}</h2>
+      <p>{t(lang, 'view_about.conduct_first_paragraph')}</p>
+      <p>{t(lang, 'view_about.conduct_second_paragraph')}</p>
+      <p>{t(lang, 'view_about.conduct_third_paragraph')}</p>
+      <a href="/docs/Ethical Conduct - Eureka.pdf" download class="btn btn-primary">{t(lang, 'learn_more')}</a>
+    </div>
+  </div>
+</Base>

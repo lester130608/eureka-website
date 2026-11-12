@@ -1,0 +1,27 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import { t, href, getLang, langPaths } from '@/i18n/ui';
+
+export const getStaticPaths = langPaths;
+const lang = getLang(Astro.params.lang);
+const questions = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+---
+<Base lang={lang} path="/faq" title={t(lang, 'menu.FAQ')}>
+  <PageHero
+    title={t(lang, 'menu.FAQ')}
+    image="/images/faq-hero.jpg"
+    crumbs={[{ label: t(lang, 'menu.Home'), href: href(lang, '/') }, { label: t(lang, 'menu.ContactUs'), href: href(lang, '/contact') }]}
+  />
+  <div class="wrap flex max-w-[860px] flex-col gap-3 py-14">
+    {questions.map((n) => (
+      <details class="card group p-0">
+        <summary class="flex min-h-14 cursor-pointer items-center justify-between gap-4 px-6 py-4 text-lg font-bold text-ink">
+          {t(lang, `faq.question${n}`)}
+          <span class="text-2xl text-orange-deep group-open:rotate-45" aria-hidden="true">+</span>
+        </summary>
+        <p class="whitespace-pre-line px-6 pb-5">{t(lang, `faq.answer${n}`)}</p>
+      </details>
+    ))}
+  </div>
+</Base>

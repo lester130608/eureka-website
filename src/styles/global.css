@@ -1,0 +1,55 @@
+@import "tailwindcss";
+@import "@fontsource-variable/plus-jakarta-sans";
+
+/* Design tokens. Every color comes from the Eureka logo:
+   blue, orange, yellow and green, plus darker shades that pass
+   contrast for text and buttons. Change them here and the whole site follows. */
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #173a5e;        /* headings */
+  --color-body: #3b4a63;       /* paragraph text */
+  --color-line: #c9d9e8;       /* borders */
+
+  --color-blue: #0095d9;       /* logo blue (decoration, large fills) */
+  --color-blue-deep: #0a5f91;  /* buttons, links, footer */
+  --color-blue-soft: #eaf5fc;
+
+  --color-orange: #ff6223;     /* logo orange (decoration) */
+  --color-orange-deep: #b8400f;/* orange text */
+  --color-orange-soft: #ffede5;
+
+  --color-sun: #ffd93b;        /* logo yellow */
+  --color-sun-soft: #fff6d1;
+
+  --color-leaf: #6bc729;       /* logo green (decoration) */
+  --color-leaf-deep: #2f7d1f;  /* green text */
+  --color-leaf-soft: #eaf7df;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-white font-sans text-body antialiased; font-size: 17px; line-height: 1.6; }
+  h1, h2, h3 { @apply text-ink font-bold; letter-spacing: -0.01em; }
+  a { @apply text-blue-deep; }
+  :focus-visible { outline: 3px solid var(--color-orange); outline-offset: 2px; border-radius: 6px; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1160px] px-5 sm:px-8; }
+  .btn { @apply inline-flex min-h-12 items-center justify-center rounded-[10px] px-6 text-base font-bold no-underline transition-colors; }
+  .btn-primary { @apply bg-blue-deep text-white hover:bg-ink; }
+  .btn-outline { @apply border-2 border-blue-deep text-blue-deep hover:bg-blue-soft; }
+  .btn-sun { @apply bg-sun text-ink hover:bg-white; }
+  .eyebrow { @apply text-sm font-bold uppercase tracking-[0.08em] text-blue-deep; }
+  .card { @apply rounded-[14px] border border-line bg-white p-7; }
+  .prose-eureka p { @apply mb-5 max-w-[70ch] whitespace-pre-line; }
+  .prose-eureka h2 { @apply mt-12 mb-4 text-3xl; }
+  .prose-eureka ul { @apply mb-5 list-disc pl-6; }
+  .field { @apply flex flex-col gap-1.5; }
+  .field > label, .legend { @apply text-[15px] font-bold text-ink; }
+  .input { @apply min-h-12 w-full rounded-[10px] border-2 border-line bg-white px-4 text-ink; font: inherit; }
+  .input:focus { @apply border-blue-deep; }
+  .choice { @apply flex min-h-11 items-center gap-3 font-medium; }
+  .choice input { @apply size-5 accent-blue-deep; }
+}

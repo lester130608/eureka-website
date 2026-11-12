@@ -1,0 +1,9 @@
+---
+// Banner for screens whose back end is not connected yet (payments, portal).
+import { t, type Lang } from '@/i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<p role="note" class="rounded-[10px] border-2 border-orange bg-orange-soft px-5 py-3 font-semibold text-ink">
+  {t(lang, 'preview.notice')}
+</p>

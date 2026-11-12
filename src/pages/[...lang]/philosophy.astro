@@ -1,0 +1,17 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import { t, href, getLang, langPaths } from '@/i18n/ui';
+
+export const getStaticPaths = langPaths;
+const lang = getLang(Astro.params.lang);
+---
+<Base lang={lang} path="/philosophy" title={t(lang, 'menu.Philosophy')}>
+  <PageHero title={t(lang, 'view_philosophy.title')} image="/images/philosophy-hero.jpg" />
+  <div class="wrap prose-eureka py-14">
+    <p>{t(lang, 'view_philosophy.first_paragraph')}</p>
+    <p>{t(lang, 'view_philosophy.second_paragraph')}</p>
+    <p>{t(lang, 'view_philosophy.third_paragraph')}</p>
+    <a href={href(lang, '/contact')} class="btn btn-primary">{t(lang, 'learn_more')}</a>
+  </div>
+</Base>

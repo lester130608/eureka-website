@@ -1,0 +1,56 @@
+---
+// Footer with the same content as the previous site: logo, social links,
+// therapy contact line, menu links and the non-discrimination notice.
+import { t, href, type Lang } from '@/i18n/ui';
+import { site } from '@/data/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const columns = [
+  [
+    { key: 'menu.Home', path: '/' },
+    { key: 'menu.AboutUs', path: '/about' },
+    { key: 'menu.Philosophy', path: '/philosophy' },
+    { key: 'menu.Procurement', path: '/procurement' },
+    { key: 'menu.Tuition', path: '/tuition' },
+  ],
+  [
+    { key: 'menu.Theraphy', path: '/therapy' },
+    { key: 'menu.Scholarships', path: '/scholarships' },
+    { key: 'menu.Admissions', path: '/admissions' },
+    { key: 'menu.ContactUs', path: '/contact' },
+    { key: 'menu.FAQ', path: '/faq' },
+  ],
+];
+---
+<footer class="bg-blue-deep text-white">
+  <div class="wrap flex flex-col gap-8 py-14">
+    <div class="grid gap-8 md:grid-cols-[auto_1fr_auto]">
+      <div class="flex flex-col items-start gap-3">
+        <span class="inline-flex rounded-[10px] bg-white p-2">
+          <img src="/images/eureka-logo.png" alt={site.name} width="165" height="60" class="h-[60px] w-[165px] object-contain" />
+        </span>
+        <div class="flex gap-4">
+          <a class="py-2 font-semibold text-white" href={site.social.facebook} rel="noopener">Facebook</a>
+          <a class="py-2 font-semibold text-white" href={site.social.instagram} rel="noopener">Instagram</a>
+        </div>
+      </div>
+      <div class="flex flex-col gap-1.5">
+        <strong class="max-w-[420px] text-lg uppercase">{t(lang, 'foot_contact.text')}</strong>
+        <a class="text-white" href={site.phoneHref}>{t(lang, 'footer.phone')}: {site.phone}</a>
+        <span>{t(lang, 'footer.fax')}: {site.fax}</span>
+        <a class="text-white" href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+      <nav aria-label={t(lang, 'footer.links')} class="grid grid-cols-2 gap-x-10">
+        {columns.map((col) => (
+          <div class="flex flex-col">
+            {col.map((l) => <a class="py-1.5 text-white no-underline hover:underline" href={href(lang, l.path)}>{t(lang, l.key)}</a>)}
+          </div>
+        ))}
+      </nav>
+    </div>
+    <p class="max-w-[900px] text-sm text-white/85">{t(lang, 'foot_contact.disclaimer')}</p>
+    <p class="text-sm text-white/85">Copyright © All rights reserved | {site.name}</p>
+  </div>
+</footer>

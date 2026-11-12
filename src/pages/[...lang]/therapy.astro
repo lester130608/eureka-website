@@ -1,0 +1,34 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import { t, href, getLang, langPaths } from '@/i18n/ui';
+
+export const getStaticPaths = langPaths;
+const lang = getLang(Astro.params.lang);
+const therapies = [
+  { key: 'view_therapy.ABA_therapy', image: '/images/therapy-aba.jpg', bar: 'bg-blue' },
+  { key: 'view_therapy.speech_languaje', image: '/images/therapy-speech.jpg', bar: 'bg-orange' },
+  { key: 'view_therapy.occupational_therapy', image: '/images/therapy-occupational.jpg', bar: 'bg-sun' },
+  { key: 'view_therapy.physical_therapy', image: '/images/therapy-physical.jpg', bar: 'bg-leaf' },
+];
+---
+<Base lang={lang} path="/therapy" title={t(lang, 'menu.Theraphy')}>
+  <PageHero title={t(lang, 'menu.Theraphy')} image="/images/therapy-hero.jpg" />
+  <div class="wrap py-14">
+    <div class="prose-eureka">
+      <p>{t(lang, 'view_therapy.first_paragraph')}</p>
+      <p>{t(lang, 'view_therapy.second_paragraph')}</p>
+      <a href={href(lang, '/contact')} class="btn btn-primary">{t(lang, 'learn_more')}</a>
+      <h2>{t(lang, 'view_therapy.therapies_provided')}</h2>
+    </div>
+    <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {therapies.map((th) => (
+        <li class="overflow-hidden rounded-[14px] border border-line bg-white">
+          <img src={th.image} alt="" loading="lazy" class="aspect-[3/2] w-full object-cover" />
+          <span class:list={['block h-1.5', th.bar]} aria-hidden="true"></span>
+          <strong class="block p-5 text-lg text-ink">{t(lang, th.key)}</strong>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>

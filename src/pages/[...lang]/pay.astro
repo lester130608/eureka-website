@@ -1,0 +1,59 @@
+---
+// Online payments screen. PREVIEW ONLY: no payment processor is connected yet.
+// When one is chosen, the button should send the family to the processor's
+// hosted checkout page so card data never touches this site.
+import Base from '@/layouts/Base.astro';
+import SimpleHero from '@/components/SimpleHero.astro';
+import PreviewNotice from '@/components/PreviewNotice.astro';
+import { t, getLang, langPaths } from '@/i18n/ui';
+import { site } from '@/data/site';
+
+export const getStaticPaths = langPaths;
+const lang = getLang(Astro.params.lang);
+const options = ['tuition', 'before', 'after', 'registration', 'other'];
+---
+<Base lang={lang} path="/pay" title={t(lang, 'pay.title')} noindex>
+  <SimpleHero title={t(lang, 'pay.title')} lead={t(lang, 'pay.lead')} />
+  <div class="wrap flex flex-col gap-7 py-14">
+    <PreviewNotice lang={lang} />
+    <div class="grid items-start gap-7 lg:grid-cols-[2fr_1fr]">
+      <form id="pay-form" class="card flex flex-col gap-5">
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div class="field"><label for="p-parent">{t(lang, 'pay.parent')}</label><input class="input" id="p-parent" type="text" autocomplete="name" /></div>
+          <div class="field"><label for="p-student">{t(lang, 'pay.student')}</label><input class="input" id="p-student" type="text" /></div>
+        </div>
+        <div class="field"><label for="p-email">{t(lang, 'pay.email')}</label><input class="input" id="p-email" type="email" autocomplete="email" /></div>
+        <div class="grid gap-5 sm:grid-cols-[2fr_1fr]">
+          <div class="field">
+            <label for="p-what">{t(lang, 'pay.what')}</label>
+            <select class="input" id="p-what">{options.map((o) => <option>{t(lang, `pay.opt.${o}`)}</option>)}</select>
+          </div>
+          <div class="field"><label for="p-amount">{t(lang, 'pay.amount')}</label><input class="input" id="p-amount" type="text" inputmode="decimal" placeholder="0.00" /></div>
+        </div>
+        <fieldset class="flex flex-col gap-1">
+          <legend class="legend mb-1">{t(lang, 'pay.method')}</legend>
+          <label class="choice"><input type="radio" name="method" checked />{t(lang, 'pay.card')}</label>
+          <label class="choice"><input type="radio" name="method" />{t(lang, 'pay.bank')}</label>
+        </fieldset>
+        <label class="choice"><input type="checkbox" />{t(lang, 'pay.recurring')}</label>
+        <button type="submit" class="btn btn-primary">{t(lang, 'pay.continue')}</button>
+        <p class="text-[15px]">{t(lang, 'pay.secure')}</p>
+      </form>
+      <aside class="flex flex-col gap-5">
+        <div class="rounded-[14px] bg-sun-soft p-7"><h2 class="mb-2 text-xl">{t(lang, 'pay.scholar.title')}</h2><p>{t(lang, 'pay.scholar.text')}</p></div>
+        <div class="card">
+          <h2 class="mb-3 text-xl">{t(lang, 'pay.how.title')}</h2>
+          <ol class="flex list-decimal flex-col gap-2 pl-5">
+            <li>{t(lang, 'pay.how.1')}</li><li>{t(lang, 'pay.how.2')}</li><li>{t(lang, 'pay.how.3')}</li>
+          </ol>
+        </div>
+        <div class="card"><h2 class="mb-2 text-xl">{t(lang, 'pay.questions')}</h2><p><a href={site.phoneHref}>{site.phone}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></p></div>
+      </aside>
+    </div>
+  </div>
+</Base>
+
+<script>
+  // Preview only: stop the form from doing anything until payments are connected.
+  document.querySelector('#pay-form')?.addEventListener('submit', (e) => e.preventDefault());
+</script>

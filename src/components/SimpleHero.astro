@@ -1,0 +1,11 @@
+---
+// Plain title band for the new screens that have no photo (payments, portal).
+interface Props { title: string; lead?: string }
+const { title, lead } = Astro.props;
+---
+<section class="bg-blue-soft">
+  <div class="wrap flex flex-col gap-3 py-14">
+    <h1 class="text-4xl leading-tight sm:text-5xl">{title}</h1>
+    {lead && <p class="max-w-[640px] text-xl">{lead}</p>}
+  </div>
+</section>

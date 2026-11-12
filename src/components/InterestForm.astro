@@ -1,0 +1,183 @@
+---
+// Admissions interest form. Sends through EmailJS (Interest Form template).
+// The values sent stay in English, exactly as the school's email template expects.
+import FormStatus from '@/components/FormStatus.astro';
+import { t, type Lang } from '@/i18n/ui';
+import { grades } from '@/data/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const f = (key: string) => t(lang, `interest_form.${key}`);
+
+const programs = [['program_school_only', 'School Only'], ['program_school_therapy', 'School & Therapy']];
+const heard = [['heard_google', 'Google'], ['heard_social', 'Social Media'], ['heard_friend', 'Friend'], ['heard_other', 'Other']];
+const scholarshipOptions = [['scholarship_stepup', 'Step Up'], ['scholarship_fes_ua', 'FES UA'], ['scholarship_ftc', 'FTC'], ['scholarship_pec_hybrid', 'PEC HYBRID'], ['scholarship_fes_eo', 'FES EO'], ['scholarship_none', 'None']];
+const starts = [['start_immediately', 'Immediately'], ['start_next_month', 'Next Month'], ['start_new_year', 'New School Year']];
+const care = [['care_before', 'Before School Care'], ['care_after', 'After School Care']];
+const therapies = [['therapy_st', 'ST'], ['therapy_ot', 'OT'], ['therapy_aba', 'ABA'], ['therapy_other', 'Other']];
+const insurance = [['insurance_private', 'Private'], ['insurance_medicaid', 'Medicaid']];
+---
+<form id="interest-form" data-sending={f('submitting')} data-select-one={f('select_at_least_one')} class="flex flex-col gap-8">
+  <fieldset class="card flex flex-col gap-5">
+    <legend class="legend px-2 text-xl">{f('section_parent')}</legend>
+    <div class="field">
+      <label for="if-parent">{f('parent_name_label')} *</label>
+      <input class="input" id="if-parent" name="parent_name" type="text" autocomplete="name" placeholder={f('parent_name_placeholder')} required />
+    </div>
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div class="field">
+        <label for="if-phone">{f('phone_label')} *</label>
+        <input class="input" id="if-phone" name="parent_phone" type="tel" autocomplete="tel" placeholder={f('phone_placeholder')} required />
+      </div>
+      <div class="field">
+        <label for="if-email">{f('email_label')} *</label>
+        <input class="input" id="if-email" name="parent_email" type="email" autocomplete="email" placeholder={f('email_placeholder')} required />
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset class="card flex flex-col gap-5">
+    <legend class="legend px-2 text-xl">{f('section_student')}</legend>
+    <div class="field">
+      <label for="if-student">{f('student_name_label')} *</label>
+      <input class="input" id="if-student" name="student_name" type="text" placeholder={f('student_name_placeholder')} required />
+    </div>
+    <div class="grid gap-5 sm:grid-cols-3">
+      <div class="field">
+        <label for="if-dob">{f('dob_label')} *</label>
+        <input class="input" id="if-dob" name="student_dob" type="date" required />
+      </div>
+      <div class="field">
+        <label for="if-age">{f('age_label')} *</label>
+        <input class="input" id="if-age" name="student_age" type="number" min="2" max="22" inputmode="numeric" required />
+      </div>
+      <div class="field">
+        <label for="if-grade">{f('grade_label')} *</label>
+        <select class="input" id="if-grade" name="student_grade" required>
+          <option value="" selected disabled>{f('grade_placeholder')}</option>
+          {grades.map((g) => <option value={g}>{g}</option>)}
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label for="if-former">{f('former_school_label')}</label>
+      <input class="input" id="if-former" name="former_school" type="text" placeholder={f('former_school_placeholder')} />
+    </div>
+  </fieldset>
+
+  <fieldset class="card flex flex-col gap-6">
+    <legend class="legend px-2 text-xl">{f('section_program')}</legend>
+
+    <fieldset class="flex flex-col gap-1">
+      <legend class="legend mb-1">{f('program_label')} *</legend>
+      {programs.map(([key, value]) => <label class="choice"><input type="radio" name="program_interest" value={value} required />{f(key)}</label>)}
+    </fieldset>
+
+    <fieldset class="flex flex-col gap-1">
+      <legend class="legend mb-1">{f('heard_label')} *</legend>
+      {heard.map(([key, value]) => <label class="choice"><input type="radio" name="heard_about" value={value} required />{f(key)}</label>)}
+      <label class="sr-only" for="if-heard-other">{f('heard_other_specify')}</label>
+      <input class="input mt-1 max-w-md" id="if-heard-other" name="heard_other" type="text" placeholder={f('heard_other_specify')} />
+    </fieldset>
+
+    <fieldset class="flex flex-col gap-1" data-require-one="scholarships">
+      <legend class="legend mb-1">{f('scholarship_label')} *</legend>
+      {scholarshipOptions.map(([key, value]) => <label class="choice"><input type="checkbox" name="scholarships" value={value} />{f(key)}</label>)}
+    </fieldset>
+
+    <fieldset class="flex flex-col gap-1">
+      <legend class="legend mb-1">{f('start_label')} *</legend>
+      {starts.map(([key, value]) => <label class="choice"><input type="radio" name="start_when" value={value} required />{f(key)}</label>)}
+      <label class="sr-only" for="if-start-specify">{f('start_new_year_specify')}</label>
+      <input class="input mt-1 max-w-md" id="if-start-specify" name="start_year_specify" type="text" placeholder={f('start_new_year_specify')} />
+    </fieldset>
+
+    <fieldset class="flex flex-col gap-1">
+      <legend class="legend mb-1">{f('care_label')}</legend>
+      {care.map(([key, value]) => <label class="choice"><input type="checkbox" name="care_services" value={value} />{f(key)}</label>)}
+    </fieldset>
+  </fieldset>
+
+  <!-- Shown only when the family chooses "School & Therapy". -->
+  <fieldset id="therapy-section" hidden class="card flex flex-col gap-6">
+    <legend class="legend px-2 text-xl">{f('section_therapy')}</legend>
+
+    <fieldset class="flex flex-col gap-1" data-require-one="therapies">
+      <legend class="legend mb-1">{f('therapy_needed_label')} *</legend>
+      {therapies.map(([key, value]) => <label class="choice"><input type="checkbox" name="therapies" value={value} />{f(key)}</label>)}
+      <label class="sr-only" for="if-therapy-other">{f('therapy_other_specify')}</label>
+      <input class="input mt-1 max-w-md" id="if-therapy-other" name="therapy_other" type="text" placeholder={f('therapy_other_specify')} />
+    </fieldset>
+
+    <fieldset class="flex flex-col gap-1">
+      <legend class="legend mb-1">{f('insurance_label')} *</legend>
+      {insurance.map(([key, value]) => <label class="choice"><input type="radio" name="insurance_type" value={value} data-therapy-required />{f(key)}</label>)}
+      <label class="sr-only" for="if-insurance">{f('insurance_specify_placeholder')}</label>
+      <input class="input mt-1 max-w-md" id="if-insurance" name="insurance_details" type="text" placeholder={f('insurance_specify_placeholder')} data-therapy-required />
+    </fieldset>
+  </fieldset>
+
+  <p id="interest-group-error" hidden role="alert" class="rounded-[10px] border-2 border-orange bg-orange-soft px-5 py-3 font-semibold text-ink"></p>
+  <button type="submit" class="btn btn-primary self-start">{f('submit')}</button>
+  <FormStatus successTitle={f('success_title')} successText={f('success_message')} errorTitle={f('error_title')} errorText={f('error_message')} />
+</form>
+
+<script>
+  import { wireForm, submittedAt } from '@/scripts/send-form';
+  import { emailjs } from '@/data/site';
+
+  const form = document.querySelector<HTMLFormElement>('#interest-form');
+  if (form) {
+    const therapySection = form.querySelector<HTMLFieldSetElement>('#therapy-section')!;
+    const groupError = form.querySelector<HTMLElement>('#interest-group-error')!;
+    const wantsTherapy = () => new FormData(form).get('program_interest') === 'School & Therapy';
+
+    // Show the therapy questions, and make them required, only for "School & Therapy".
+    const syncTherapy = () => {
+      const on = wantsTherapy();
+      therapySection.hidden = !on;
+      therapySection.querySelectorAll<HTMLInputElement>('[data-therapy-required]').forEach((el) => { el.required = on; });
+    };
+    form.addEventListener('change', syncTherapy);
+    form.addEventListener('reset', () => setTimeout(syncTherapy));
+    syncTherapy();
+
+    wireForm(form, emailjs.interestTemplate, (data) => {
+      // Checkbox groups cannot use the browser's "required": check them here.
+      const groups = wantsTherapy() ? ['scholarships', 'therapies'] : ['scholarships'];
+      const missing = groups.find((name) => data.getAll(name).length === 0);
+      groupError.hidden = !missing;
+      if (missing) {
+        const legend = form.querySelector(`[data-require-one="${missing}"] legend`)?.textContent ?? '';
+        groupError.textContent = `${legend.replace('*', '').trim()}: ${form.dataset.selectOne}`;
+        groupError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return null;
+      }
+
+      const text = (name: string) => String(data.get(name) ?? '').trim();
+      const heard = text('heard_about') === 'Other' && text('heard_other') ? `Other: ${text('heard_other')}` : text('heard_about');
+      const start = text('start_when') === 'New School Year' && text('start_year_specify') ? `New School Year: ${text('start_year_specify')}` : text('start_when');
+      const therapies = data.getAll('therapies').map((v) => (v === 'Other' && text('therapy_other') ? `Other: ${text('therapy_other')}` : String(v))).join(', ');
+
+      return {
+        parent_name: text('parent_name'),
+        parent_phone: text('parent_phone'),
+        parent_email: text('parent_email'),
+        student_name: text('student_name'),
+        student_dob: text('student_dob'),
+        student_age: text('student_age'),
+        student_grade: text('student_grade'),
+        former_school: text('former_school') || '(not provided)',
+        program_interest: text('program_interest'),
+        heard_about: heard,
+        scholarships: data.getAll('scholarships').join(', '),
+        start_date: start,
+        additional_care: data.getAll('care_services').join(', ') || '(none)',
+        therapies: therapies || '(none)',
+        insurance_type: text('insurance_type') || '(not provided)',
+        insurance_details: text('insurance_details') || '(not provided)',
+        submitted_at: submittedAt(),
+      };
+    });
+  }
+</script>

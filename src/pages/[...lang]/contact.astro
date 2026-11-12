@@ -1,0 +1,41 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import ContactForm from '@/components/ContactForm.astro';
+import { t, href, getLang, langPaths } from '@/i18n/ui';
+
+export const getStaticPaths = langPaths;
+const lang = getLang(Astro.params.lang);
+---
+<Base lang={lang} path="/contact" title={t(lang, 'menu.ContactUs')}>
+  <PageHero
+    title={t(lang, 'contact.ContactUs')}
+    image="/images/contact-hero.jpg"
+    crumbs={[{ label: t(lang, 'menu.Home'), href: href(lang, '/') }, { label: t(lang, 'menu.ContactUs') }]}
+  />
+  <div class="wrap max-w-[860px] py-14">
+    <ContactForm lang={lang} />
+  </div>
+  <section class="bg-blue-soft">
+    <div class="wrap grid gap-8 py-16 md:grid-cols-3">
+      <div class="flex flex-col gap-2">
+        <span class="h-1.5 w-10 rounded-full bg-blue" aria-hidden="true"></span>
+        <h2 class="text-2xl">{t(lang, 'menu.Philosophy')}</h2>
+        <p class="whitespace-pre-line">{t(lang, 'view_philosophy.first_paragraph')}</p>
+      </div>
+      <div class="flex flex-col gap-2">
+        <span class="h-1.5 w-10 rounded-full bg-orange" aria-hidden="true"></span>
+        <h2 class="text-2xl">{t(lang, 'menu.Theraphy')}</h2>
+        <p class="whitespace-pre-line">{t(lang, 'view_therapy.first_paragraph')}</p>
+      </div>
+      <div class="flex flex-col gap-2">
+        <span class="h-1.5 w-10 rounded-full bg-leaf" aria-hidden="true"></span>
+        <h2 class="text-2xl">{t(lang, 'view_scholarships.title')}</h2>
+        <p>{t(lang, 'view_scholarships.description')}</p>
+        <p>{t(lang, 'view_scholarships.florida_tax_credit')}</p>
+        <p>{t(lang, 'view_scholarships.gardiner_scholarship')}</p>
+        <p>{t(lang, 'view_scholarships.john_mcKay_scholarship')}</p>
+      </div>
+    </div>
+  </section>
+</Base>

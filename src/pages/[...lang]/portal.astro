@@ -1,0 +1,52 @@
+---
+// Family and teacher portal entry. PREVIEW ONLY: sign-in is not connected yet.
+// The real portal needs accounts and a database (decision pending).
+import Base from '@/layouts/Base.astro';
+import SimpleHero from '@/components/SimpleHero.astro';
+import PreviewNotice from '@/components/PreviewNotice.astro';
+import { t, getLang, langPaths } from '@/i18n/ui';
+
+export const getStaticPaths = langPaths;
+const lang = getLang(Astro.params.lang);
+const groups = [
+  { id: 'families', tint: 'bg-blue-soft', dot: 'bg-blue' },
+  { id: 'teachers', tint: 'bg-leaf-soft', dot: 'bg-leaf' },
+];
+const promises = ['private', 'access', 'photos'];
+---
+<Base lang={lang} path="/portal" title={t(lang, 'portal.title')} noindex>
+  <SimpleHero title={t(lang, 'portal.title')} lead={t(lang, 'portal.lead')} />
+  <div class="wrap flex flex-col gap-7 py-14">
+    <PreviewNotice lang={lang} />
+    <div class="grid items-start gap-7 lg:grid-cols-[1fr_2fr]">
+      <form id="portal-form" class="card flex flex-col gap-5">
+        <h2 class="text-2xl">{t(lang, 'cta.signin')}</h2>
+        <div class="field"><label for="pt-email">{t(lang, 'portal.email')}</label><input class="input" id="pt-email" type="email" autocomplete="username" /></div>
+        <div class="field"><label for="pt-pass">{t(lang, 'portal.password')}</label><input class="input" id="pt-pass" type="password" autocomplete="current-password" /></div>
+        <button type="submit" class="btn btn-primary">{t(lang, 'cta.signin')}</button>
+      </form>
+      <div class="grid gap-5 sm:grid-cols-2">
+        {groups.map((g) => (
+          <section class:list={['rounded-[14px] p-7', g.tint]}>
+            <h2 class="mb-3 text-xl">{t(lang, `portal.${g.id}`)}</h2>
+            <ul class="flex flex-col gap-2">
+              {t(lang, `portal.${g.id}.list`).split('|').map((item) => (
+                <li class="flex items-center gap-3"><span class:list={['size-2.5 shrink-0 rounded-full', g.dot]} aria-hidden="true"></span>{item}</li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </div>
+    <div class="grid gap-x-10 gap-y-5 rounded-[14px] bg-blue-deep p-8 text-white md:grid-cols-3">
+      {promises.map((p) => (
+        <div class="flex flex-col gap-1"><strong class="text-lg">{t(lang, `portal.${p}.title`)}</strong><span>{t(lang, `portal.${p}.text`)}</span></div>
+      ))}
+    </div>
+  </div>
+</Base>
+
+<script>
+  // Preview only: sign-in does nothing until accounts are connected.
+  document.querySelector('#portal-form')?.addEventListener('submit', (e) => e.preventDefault());
+</script>

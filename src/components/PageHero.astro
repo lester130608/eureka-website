@@ -1,0 +1,30 @@
+---
+// Title band at the top of an inner page: the page title over the same
+// background photo the previous site used, with a dark veil so the text reads.
+interface Props {
+  title: string;
+  image: string;
+  /** Optional breadcrumb, e.g. Home / Contact Us. The last item is the current page. */
+  crumbs?: { label: string; href?: string }[];
+}
+const { title, image, crumbs } = Astro.props;
+---
+<section class="relative bg-ink bg-cover bg-center" style={`background-image: url('${image}')`}>
+  <div class="absolute inset-0 bg-black/45" aria-hidden="true"></div>
+  <div class="wrap relative flex min-h-[300px] flex-col items-center justify-center gap-3 py-16 text-center">
+    <h1 class="text-4xl leading-tight !text-white sm:text-5xl">{title}</h1>
+    {crumbs && (
+      <p class="text-white">
+        {crumbs.map((c, i) => (
+          <>{i > 0 && <span class="mx-2" aria-hidden="true">/</span>}{c.href ? <a class="text-white" href={c.href}>{c.label}</a> : <span>{c.label}</span>}</>
+        ))}
+      </p>
+    )}
+    <div class="mt-1 flex gap-2" aria-hidden="true">
+      <span class="h-1.5 w-10 rounded-full bg-blue"></span>
+      <span class="h-1.5 w-10 rounded-full bg-orange"></span>
+      <span class="h-1.5 w-10 rounded-full bg-sun"></span>
+      <span class="h-1.5 w-10 rounded-full bg-leaf"></span>
+    </div>
+  </div>
+</section>

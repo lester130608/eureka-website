@@ -1,0 +1,17 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import { t, getLang, langPaths } from '@/i18n/ui';
+
+export const getStaticPaths = langPaths;
+const lang = getLang(Astro.params.lang);
+const paragraphs = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh'];
+---
+<Base lang={lang} path="/procurement" title={t(lang, 'menu.Procurement')}>
+  <PageHero title={t(lang, 'menu.Procurement')} image="/images/procurement-hero.jpg" />
+  <div class="wrap prose-eureka py-14">
+    <h2 class="!mt-0">{t(lang, 'procurement.greetings')}</h2>
+    {paragraphs.map((p) => <p>{t(lang, `procurement.${p}_paragraph`)}</p>)}
+    <a href="/docs/NSLP Vended RFP and Contract.pdf" download class="btn btn-primary">{t(lang, 'learn_more')}</a>
+  </div>
+</Base>

@@ -1,0 +1,51 @@
+---
+// Page shell shared by every page: <head>, header, footer.
+import '@/styles/global.css';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import { t, href, type Lang } from '@/i18n/ui';
+import { site } from '@/data/site';
+
+interface Props {
+  lang: Lang;
+  /** Page path without language prefix, e.g. "/admissions". Used for the language switch. */
+  path: string;
+  title?: string;
+  description?: string;
+  /** Private or unfinished pages are kept out of search engines. */
+  noindex?: boolean;
+}
+
+const { lang, path, title, description = t(lang, 'meta.description'), noindex = false } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : site.name;
+const canonical = new URL(href(lang, path), site.url).href;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={new URL(href('en', path), site.url).href} />
+    <link rel="alternate" hreflang="es" href={new URL(href('es', path), site.url).href} />
+    <link rel="icon" href="/favicon.ico" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/images/eureka-logo.png', site.url).href} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">
+      {t(lang, 'skip')}
+    </a>
+    <Header lang={lang} path={path} />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

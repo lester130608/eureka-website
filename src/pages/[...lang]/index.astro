@@ -1,0 +1,54 @@
+---
+// Home page. Same texts and picture as the previous site: welcome, the two
+// intro paragraphs, the therapy and scholarship blocks, and the donation form.
+import Base from '@/layouts/Base.astro';
+import { t, href, getLang, langPaths } from '@/i18n/ui';
+import { donorbox } from '@/data/site';
+
+export const getStaticPaths = langPaths;
+const lang = getLang(Astro.params.lang);
+---
+<Base lang={lang} path="/">
+  <section class="wrap flex flex-col items-center gap-5 pb-6 pt-16 text-center">
+    <h1 class="max-w-[900px] text-4xl leading-[1.1] sm:text-5xl">{t(lang, 'view_home.welcome')}</h1>
+    <p class="max-w-[820px] text-lg">{t(lang, 'view_home.first_paragraph')}</p>
+    <p class="max-w-[820px] text-lg">{t(lang, 'view_home.second_paragraph')}</p>
+  </section>
+  <div class="wrap pb-14">
+    <img src="/images/home-children.svg" alt="" width="1576" height="439" class="block h-auto w-full" />
+  </div>
+
+  <section class="bg-blue-soft">
+    <div class="wrap grid gap-6 py-16 md:grid-cols-2">
+      <div class="card relative flex flex-col items-start gap-5 overflow-hidden">
+        <span class="absolute inset-x-0 top-0 h-1.5 bg-blue" aria-hidden="true"></span>
+        <p class="text-lg text-ink">{t(lang, 'view_home.first_block')}</p>
+        <a href={href(lang, '/therapy')} class="btn btn-primary mt-auto">{t(lang, 'readmore')}</a>
+      </div>
+      <div class="card relative flex flex-col items-start gap-5 overflow-hidden">
+        <span class="absolute inset-x-0 top-0 h-1.5 bg-orange" aria-hidden="true"></span>
+        <div>
+          <p class="mb-3 text-lg text-ink">{t(lang, 'view_home.second_block')}</p>
+          <ul class="list-disc pl-6">
+            <li>{t(lang, 'view_scholarships.florida_tax_credit')}</li>
+            <li>{t(lang, 'view_scholarships.gardiner_scholarship')}</li>
+            <li>{t(lang, 'view_scholarships.john_mcKay_scholarship')}</li>
+          </ul>
+        </div>
+        <a href={href(lang, '/scholarships')} class="btn btn-primary mt-auto">{t(lang, 'how_to_apply')}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap flex flex-col items-center gap-6 py-16">
+    <h2 class="text-3xl">{donorbox.title}</h2>
+    <iframe
+      src={donorbox.src}
+      name="donorbox"
+      title={donorbox.title}
+      loading="lazy"
+      allow="payment"
+      height="900"
+      class="w-full min-w-[250px] max-w-[500px] border-0"></iframe>
+  </section>
+</Base>

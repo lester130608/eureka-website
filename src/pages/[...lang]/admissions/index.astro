@@ -1,0 +1,16 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import { t, href, getLang, langPaths } from '@/i18n/ui';
+
+export const getStaticPaths = langPaths;
+const lang = getLang(Astro.params.lang);
+---
+<Base lang={lang} path="/admissions" title={t(lang, 'view_admission.title')}>
+  <PageHero title={t(lang, 'view_admission.title')} image="/images/admissions-hero.jpg" />
+  <div class="wrap prose-eureka py-14">
+    <p>{t(lang, 'view_admission.first_paragraph')}</p>
+    <p>{t(lang, 'view_admission.second_paragraph')}</p>
+    <a href={href(lang, '/admissions/apply')} class="btn btn-primary">{t(lang, 'start_application')}</a>
+  </div>
+</Base>
