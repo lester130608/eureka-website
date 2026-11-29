@@ -7,7 +7,7 @@ export const site = {
   address: { street: '9745 SW 184th St.', city: 'Palmetto Bay, FL 33157' },
   phone: '305 420 6690',
   phoneHref: 'tel:+13054206690',
-  fax: '305 420 5708',
+  fax: '305 402 5708',
   email: 'info@theeurekaacademy.com',
   social: {
     facebook: 'https://www.facebook.com/eurekaeducationalacademymiami/',
@@ -17,13 +17,49 @@ export const site = {
   misconductContact: { name: 'DAMARYS CLEMENT', title: 'DIRECTOR', phone: '305 420 6690' },
 };
 
-// Tuition and fees, exactly as shown on the previous site.
+// Tuition and fees for the school (Pre-K to 12). Update once a year.
 export const tuition = {
-  rows: [{ name: 'Tuition', grades: 'PK, K, 1, 2, 3, 4, 5', amount: '$27,800.00' }],
+  year: '2026-2027',
+  /** Share of families that pay with a scholarship, shown next to the prices. */
+  scholarshipShare: '95%',
+  rows: [{ name: 'Tuition', nameEs: 'Matrícula', grades: 'Pre-K, K, 1-12', amount: '$31,000.00' }],
   fees: [
-    { category: 'Registration', name: 'Registration Fee', amount: '$150.00' },
-    { category: 'Books', name: 'Curriculum Fee', amount: '$350.00' },
+    { category: 'Registration', categoryEs: 'Inscripción', name: 'Registration Fee', nameEs: 'Cuota de inscripción', amount: '$250.00' },
+    { category: 'Books', categoryEs: 'Libros', name: 'Curriculum Fee', nameEs: 'Cuota de currículo', amount: '$400.00' },
   ],
+};
+
+// Daycare (private pay rates). Update once a year.
+export const childcare = {
+  year: '2026-2027',
+  license: 'C11MD3095',
+  dropInDaily: '$45',
+  registrationYearly: '$250',
+  /** Weekly rates by age group. `group` is a key in ui.ts (childcare.group.*). */
+  weekly: [
+    { group: 'infants', full: '$280', part: '$200' },
+    { group: 'toddlers', full: '$260', part: '$190' },
+    { group: 'twos', full: '$240', part: '$180' },
+    { group: 'pre3', full: '$220', part: '$170' },
+    { group: 'pre4', full: '$200', part: '$160' },
+    { group: 'pre5', full: '$190', part: '$160' },
+    { group: 'school', full: '$190', part: '$160' },
+  ],
+  vpk: { full: '$200', part: '$140' },
+  beforeAfter: { before: '$80', after: '$80', both: '$120' },
+};
+
+// School day hours, from the Parent/Student Handbook. Shown on the For Parents page.
+export const hours = {
+  school: '8:45 a.m. - 3:00 p.m.',
+  arrival: '8:30 a.m.',
+  beforeCare: '7:00 a.m. - 8:30 a.m.',
+  afterCare: '3:00 p.m. - 6:00 p.m.',
+};
+
+// Outside sites linked from the For Parents page.
+export const parentLinks = {
+  stepUpLogin: 'https://www.stepupforstudents.org/logins/',
 };
 
 // Scholarship cards on the Scholarships page: image, text keys and "Apply now" link.

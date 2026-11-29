@@ -1,0 +1,81 @@
+---
+// For Parents: one page with every link a family needs.
+// To add a link, add an item to a group below and its texts to src/i18n/ui.ts.
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import { t, href, getLang, langPaths } from '@/i18n/ui';
+import { site, parentLinks, hours } from '@/data/site';
+
+export const getStaticPaths = langPaths;
+const lang = getLang(Astro.params.lang);
+
+const hoursText = t(lang, 'parents.hours.text')
+  .replace('{school}', hours.school).replace('{arrival}', hours.arrival)
+  .replace('{before}', hours.beforeCare).replace('{after}', hours.afterCare);
+
+/** `text` is a key in ui.ts unless `plain` is set, then it is shown as written. */
+type Item = { title: string; text: string; plain?: boolean; to?: string; external?: boolean };
+const groups: { title: string; items: Item[] }[] = [
+  {
+    title: 'parents.daily',
+    items: [
+      { title: 'parents.hours', text: hoursText, plain: true },
+      { title: 'parents.calendar', text: 'parents.calendar.text', to: href(lang, '/calendar') },
+      { title: 'parents.childcare', text: 'parents.childcare.text', to: href(lang, '/childcare') },
+      { title: 'parents.absence', text: 'parents.absence.text', to: site.phoneHref },
+    ],
+  },
+  {
+    title: 'parents.money',
+    items: [
+      { title: 'menu.Scholarships', text: 'parents.scholarships.text', to: href(lang, '/scholarships') },
+      { title: 'menu.Tuition', text: 'parents.tuition.text', to: href(lang, '/tuition') },
+      { title: 'parents.stepup', text: 'parents.stepup.text', to: parentLinks.stepUpLogin, external: true },
+      { title: 'parents.howtopay', text: 'parents.howtopay.text' },
+    ],
+  },
+  {
+    title: 'parents.enroll',
+    items: [
+      { title: 'menu.Admissions', text: 'parents.admissions.text', to: href(lang, '/admissions') },
+      { title: 'parents.interest', text: 'parents.interest.text', to: href(lang, '/admissions/apply') },
+      { title: 'menu.FAQ', text: 'parents.faq.text', to: href(lang, '/faq') },
+    ],
+  },
+];
+---
+<Base lang={lang} path="/parents" title={t(lang, 'parents.title')}>
+  <PageHero title={t(lang, 'parents.title')} image="/images/contact-hero.jpg" />
+  <div class="wrap py-14">
+    <p class="mb-10 text-xl">{t(lang, 'parents.lead')}</p>
+
+    {groups.map((group) => (
+      <section class="mb-12">
+        <h2 class="mb-5 text-3xl">{t(lang, group.title)}</h2>
+        <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {group.items.map((item) => (
+            <li class="card flex flex-col gap-2">
+              <h3 class="text-xl">
+                {item.to
+                  ? <a class="no-underline hover:underline" href={item.to} rel={item.external ? 'noopener' : undefined}>{t(lang, item.title)}</a>
+                  : t(lang, item.title)}
+              </h3>
+              <p>{item.plain ? item.text : t(lang, item.text)}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+
+    <section class="rounded-[14px] border border-line bg-blue-soft p-7">
+      <h2 class="mb-2 text-3xl">{t(lang, 'parents.contact')}</h2>
+      <p class="mb-4">{t(lang, 'parents.contact.text')}</p>
+      <div class="flex flex-wrap gap-3">
+        <a class="btn btn-primary" href={site.phoneHref}>{t(lang, 'cta.call')}: {site.phone}</a>
+        <a class="btn btn-outline bg-white" href={`mailto:${site.email}`}>{site.email}</a>
+        <a class="btn btn-outline bg-white" href={site.social.facebook} rel="noopener">Facebook</a>
+        <a class="btn btn-outline bg-white" href={site.social.instagram} rel="noopener">Instagram</a>
+      </div>
+    </section>
+  </div>
+</Base>

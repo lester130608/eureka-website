@@ -28,7 +28,7 @@ const isCurrent = (p: string) => (p === '/' ? path === '/' : path === p || path.
     </span>
     <a class="font-semibold text-white no-underline md:hidden" href={site.phoneHref}>{t(lang, 'cta.call')}: {site.phone}</a>
     <div class="flex flex-wrap items-center gap-x-5">
-      <a class="py-1 font-semibold text-white no-underline hover:underline" href={href(lang, '/portal')}>{t(lang, 'nav.families')}</a>
+      <a class="py-1 font-semibold text-white no-underline hover:underline" href={href(lang, '/parents')}>{t(lang, 'nav.families')}</a>
       <a class="py-1 font-semibold text-white no-underline hover:underline" href={href(lang, '/portal')}>{t(lang, 'nav.teachers')}</a>
       <a class="py-1 font-semibold text-white no-underline hover:underline" href={href(lang, '/pay')}>{t(lang, 'nav.pay')}</a>
       <nav aria-label={t(lang, 'nav.language')} class="flex items-center gap-1 font-bold">

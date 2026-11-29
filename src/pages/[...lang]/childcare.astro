@@ -1,0 +1,68 @@
+---
+// Daycare rates. Amounts come from `childcare` in src/data/site.ts.
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import { t, href, getLang, langPaths } from '@/i18n/ui';
+import { childcare, site } from '@/data/site';
+
+export const getStaticPaths = langPaths;
+const lang = getLang(Astro.params.lang);
+
+const small = [
+  { title: 'childcare.vpk', rows: [['childcare.vpk.full', childcare.vpk.full], ['childcare.vpk.part', childcare.vpk.part]] },
+  { title: 'childcare.ba', rows: [['childcare.ba.before', childcare.beforeAfter.before], ['childcare.ba.after', childcare.beforeAfter.after], ['childcare.ba.both', childcare.beforeAfter.both]] },
+  { title: 'childcare.other', rows: [['childcare.dropin', childcare.dropInDaily], ['childcare.registration', childcare.registrationYearly]] },
+];
+---
+<Base lang={lang} path="/childcare" title={t(lang, 'childcare.title')}>
+  <PageHero
+    title={t(lang, 'childcare.title')}
+    image="/images/admissions-hero.jpg"
+    crumbs={[{ label: t(lang, 'menu.Home'), href: href(lang, '/') }, { label: t(lang, 'parents.title'), href: href(lang, '/parents') }]}
+  />
+  <div class="wrap max-w-[900px] py-14">
+    <p class="mb-10 text-xl">{t(lang, 'childcare.lead')}</p>
+
+    <h2 class="mb-4 text-3xl">{t(lang, 'childcare.rates').replace('{year}', childcare.year)}</h2>
+    <div class="overflow-x-auto">
+      <table class="w-full min-w-[480px] border-collapse text-left">
+        <thead><tr class="border-b-2 border-ink text-ink">
+          <th scope="col" class="py-3 pr-4">{t(lang, 'childcare.age')}</th>
+          <th scope="col" class="py-3 pr-4 text-right">{t(lang, 'childcare.full')}</th>
+          <th scope="col" class="py-3 text-right">{t(lang, 'childcare.part')}</th>
+        </tr></thead>
+        <tbody>
+          {childcare.weekly.map((r) => (
+            <tr class="border-b border-line">
+              <th scope="row" class="py-3 pr-4 font-normal">{t(lang, `childcare.group.${r.group}`)}</th>
+              <td class="py-3 pr-4 text-right font-semibold text-ink">{r.full}</td>
+              <td class="py-3 text-right font-semibold text-ink">{r.part}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    {small.map((block) => (
+      <>
+        <h3 class="mb-2 mt-10 text-2xl">{t(lang, block.title)}</h3>
+        <table class="w-full border-collapse text-left">
+          <tbody>
+            {block.rows.map(([key, amount]) => (
+              <tr class="border-b border-line">
+                <th scope="row" class="py-3 pr-4 font-normal">{t(lang, key)}</th>
+                <td class="py-3 text-right font-semibold text-ink">{amount}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </>
+    ))}
+
+    <div class="mt-10 rounded-[14px] border border-line bg-blue-soft p-6">
+      <p>{t(lang, 'childcare.help')}</p>
+      <a class="btn btn-primary mt-4" href={site.phoneHref}>{t(lang, 'cta.call')}: {site.phone}</a>
+    </div>
+    <p class="mt-6 text-sm">{t(lang, 'childcare.license')}: {childcare.license}</p>
+  </div>
+</Base>
