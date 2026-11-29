@@ -1,6 +1,6 @@
 ---
-// Home page. Same texts and picture as the previous site: welcome, the two
-// intro paragraphs, the therapy and scholarship blocks, and the donation form.
+// Home page. Welcome and intro paragraphs from the previous site, two calls to
+// action, the therapy and scholarship blocks, a daycare line and the donation form.
 import Base from '@/layouts/Base.astro';
 import { t, href, getLang, langPaths } from '@/i18n/ui';
 import { donorbox } from '@/data/site';
@@ -13,6 +13,10 @@ const lang = getLang(Astro.params.lang);
     <h1 class="max-w-[900px] text-4xl leading-[1.1] sm:text-5xl">{t(lang, 'view_home.welcome')}</h1>
     <p class="max-w-[820px] text-lg">{t(lang, 'view_home.first_paragraph')}</p>
     <p class="max-w-[820px] text-lg">{t(lang, 'view_home.second_paragraph')}</p>
+    <div class="mt-2 flex flex-wrap justify-center gap-4">
+      <a href={href(lang, '/admissions')} class="btn btn-primary">{t(lang, 'home.cta_tour')}</a>
+      <a href={href(lang, '/parents')} class="btn btn-outline">{t(lang, 'home.cta_parents')}</a>
+    </div>
   </section>
   <div class="wrap pb-14">
     <img src="/images/home-children.svg" alt="" width="1576" height="439" class="block h-auto w-full" />
@@ -30,9 +34,11 @@ const lang = getLang(Astro.params.lang);
         <div>
           <p class="mb-3 text-lg text-ink">{t(lang, 'view_home.second_block')}</p>
           <ul class="list-disc pl-6">
-            <li>{t(lang, 'view_scholarships.florida_tax_credit')}</li>
-            <li>{t(lang, 'view_scholarships.gardiner_scholarship')}</li>
-            <li>{t(lang, 'view_scholarships.john_mcKay_scholarship')}</li>
+            <li>{t(lang, 'home.sch.ftc')}</li>
+            <li>{t(lang, 'home.sch.feseo')}</li>
+            <li>{t(lang, 'home.sch.fesua')}</li>
+            <li>{t(lang, 'home.sch.pep')}</li>
+            <li>{t(lang, 'home.sch.elc')}</li>
           </ul>
         </div>
         <a href={href(lang, '/scholarships')} class="btn btn-primary mt-auto">{t(lang, 'how_to_apply')}</a>
@@ -40,12 +46,17 @@ const lang = getLang(Astro.params.lang);
     </div>
   </section>
 
+  <section class="wrap flex flex-col items-center gap-4 pt-14 text-center">
+    <p class="text-xl font-semibold text-ink">{t(lang, 'home.childcare_line')}</p>
+    <a href={href(lang, '/childcare')} class="btn btn-outline">{t(lang, 'home.childcare_link')}</a>
+  </section>
+
   <section class="wrap flex flex-col items-center gap-6 py-16">
-    <h2 class="text-3xl">{donorbox.title}</h2>
+    <h2 class="text-3xl">{t(lang, 'home.donate_title')}</h2>
     <iframe
       src={donorbox.src}
       name="donorbox"
-      title={donorbox.title}
+      title={t(lang, 'home.donate_title')}
       loading="lazy"
       allow="payment"
       height="900"
