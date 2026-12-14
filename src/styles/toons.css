@@ -1,0 +1,100 @@
+/* Movement for the cartoon pieces and the scroll reveals.
+   Used with src/components/Toon.astro and src/scripts/toons.ts.
+   Everything stops when the visitor asks for reduced motion. */
+
+.toon { position: absolute; display: block; user-select: none; }
+.toon img { display: block; width: 100%; height: auto; }
+
+/* --- Children ----------------------------------------------------------- */
+.toon-kid {
+  cursor: pointer;
+  transform-origin: 50% 100%;
+  rotate: calc(var(--lean, 0) * 1deg);
+  transition: rotate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+.toon-kid .toon-jump { display: block; transform-origin: 50% 100%; }
+.toon-kid img {
+  transform-origin: 50% 100%;
+  animation: toon-sway 2.6s ease-in-out var(--d, 0s) infinite alternate;
+}
+.toon-kid:hover img { animation-duration: 0.9s; }
+.toon-kid.is-jump .toon-jump { animation: toon-jump 0.75s cubic-bezier(0.3, 0.7, 0.3, 1); }
+
+@keyframes toon-sway {
+  0%   { transform: rotate(-4deg) translateY(0); }
+  50%  { transform: rotate(0deg) translateY(-7px); }
+  100% { transform: rotate(4deg) translateY(0); }
+}
+@keyframes toon-jump {
+  0%   { transform: translateY(0) scale(1, 1); }
+  15%  { transform: translateY(0) scale(1.1, 0.86); }
+  45%  { transform: translateY(-24%) scale(0.94, 1.08); }
+  70%  { transform: translateY(0) scale(1.08, 0.9); }
+  85%  { transform: translateY(-4%) scale(0.98, 1.02); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+/* --- Doodles and hand prints -------------------------------------------- */
+.toon-par {
+  translate: calc(var(--px, 0) * var(--depth, 0px)) calc(var(--py, 0) * var(--depth, 0px));
+  transition: translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  pointer-events: none;
+}
+.toon-doodle { opacity: 0; scale: 0.2; }
+.is-in .toon-doodle, .toon-now .toon-doodle {
+  animation:
+    toon-pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0s) both,
+    var(--loop, toon-float) var(--loop-time, 3.4s) ease-in-out calc(var(--d, 0s) + 0.7s) infinite alternate;
+}
+.toon-spin   { --loop: toon-spin;   --loop-time: 5s; }
+.toon-drift  { --loop: toon-drift;  --loop-time: 6s; }
+.toon-beat   { --loop: toon-beat;   --loop-time: 0.8s; }
+.toon-wiggle { --loop: toon-wiggle; --loop-time: 1.2s; }
+.toon-stamp  { --loop: toon-none; }
+.is-in .toon-stamp, .toon-now .toon-stamp {
+  animation: toon-stamp 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) var(--d, 0s) both;
+}
+
+@keyframes toon-pop    { from { opacity: 0; scale: 0.2; } to { opacity: 1; scale: 1; } }
+@keyframes toon-stamp  { 0% { opacity: 0; scale: 2.4; rotate: -25deg; } 100% { opacity: 1; scale: 1; rotate: 0deg; } }
+@keyframes toon-float  { from { translate: 0 6px; rotate: -5deg; } to { translate: 0 -12px; rotate: 5deg; } }
+@keyframes toon-spin   { from { rotate: -14deg; translate: 0 4px; } to { rotate: 14deg; translate: 0 -8px; } }
+@keyframes toon-drift  { from { translate: -22px 0; } to { translate: 22px -6px; } }
+@keyframes toon-beat   { from { scale: 1; rotate: -4deg; } to { scale: 1.22; rotate: 4deg; } }
+@keyframes toon-wiggle { from { rotate: -9deg; } to { rotate: 9deg; } }
+@keyframes toon-none   { from { opacity: 1; } to { opacity: 1; } }
+
+/* --- Sections that appear while scrolling ------------------------------- */
+.has-js [data-reveal] {
+  opacity: 0;
+  translate: 0 34px;
+  transition: opacity 0.7s ease, translate 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: var(--rd, 0s);
+}
+.has-js [data-reveal].is-in { opacity: 1; translate: 0 0; }
+
+/* --- Cards --------------------------------------------------------------- */
+.lift { transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease; }
+.lift:hover { transform: translateY(-8px); box-shadow: 0 26px 48px -20px rgba(23, 58, 94, 0.35); }
+.lift:hover .toon-doodle { --loop-time: 0.5s; }
+
+/* Yellow marker behind a few words of a heading. */
+.marker {
+  background: linear-gradient(transparent 58%, var(--color-sun) 58%, var(--color-sun) 92%, transparent 92%);
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  animation: marker-draw 0.9s 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  padding: 0 0.12em;
+  margin: 0 -0.12em;
+}
+@keyframes marker-draw { to { background-size: 100% 100%; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .toon-kid img, .toon-kid.is-jump .toon-jump, .is-in .toon-doodle, .toon-now .toon-doodle { animation: none; }
+  .toon-doodle { opacity: 1; scale: 1; }
+  .toon-kid, .toon-par { rotate: none; translate: none; }
+  .has-js [data-reveal] { opacity: 1; translate: none; transition: none; }
+  .marker { animation: none; background-size: 100% 100%; }
+  .lift:hover { transform: none; }
+}

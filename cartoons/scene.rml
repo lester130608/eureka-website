@@ -1,0 +1,221 @@
+<Rive version="1" kind="fragment">
+    <!-- Eureka cartoons, test 2: the boy with the brush as one image, bent by a bone rig.
+         Mesh vertices, triangles and weights were computed once from the image's alpha
+         channel and the bone positions; edit them here by hand from now on. -->
+    <Artboard defaultStateMachineId="0:7" styleId="0:5" width="620" height="940" name="BoyBrush" id="0:2">
+        <LayoutComponentStyle name="Artboard Style" id="0:5"/>
+
+        <Fill name="Background">
+            <SolidColor colorValue="FFFFFFFF" name="Color"/>
+        </Fill>
+
+        <!-- Skeleton. Root sits at the hips and stays still; everything else hangs off Spine.
+             The hand and the brush are rigid with ArmL. -->
+        <RootBone x="349.00" y="613.00" length="0" rotation="-1.760276" name="Root" id="0:40">
+            <Bone length="148.66" rotation="0.000000" name="Spine" id="0:41">
+                <Bone length="146.49" rotation="0.107473" name="Head" id="0:42"/>
+                <Bone length="100.98" rotation="-1.242220" name="ClavL" id="0:43">
+                    <Bone length="205.60" rotation="0.784308" name="ArmL" id="0:44"/>
+                </Bone>
+                <Bone length="134.01" rotation="1.775201" name="ClavR" id="0:46">
+                    <Bone length="153.79" rotation="1.197101" name="ArmR" id="0:47"/>
+                </Bone>
+            </Bone>
+        </RootBone>
+
+        <Image x="310" y="470" assetId="0:60" name="Boy" id="0:20">
+            <Mesh triangleIndexBytes="AgFNTAMCTQEATUwCSQNLSwNMAE5NTwNJBgVPBwYKBQRPCk9QCQcKCAcJSAtQCgZPBANPSVBPSUtKQ0JEUUVEUUZFUkRCSEdUUElIWFRZVFhIRlRHUVJVUlFEWllVWVRVVlVSWlVWVlJTVVRRRlFUWFldUkJBUAsKWAtIDAthC1hdag0MYQtdZgxhXmFdDn0Pdg4Nam8NZmoMWV5dFhUUFBMWfREQFxYTGBcTfRAPYmFeYmZhXl9ia2pmb2prZmJnXlpfZ2tmY2Jfa3BvbHBra2dsY2diX1pbb3Bzeg52EhGBARIYE4EBGBIOen2BARF9d3p2dHdzfXp+GYEBggGBARkYfX6BAXt6d3d2cw1zdnNwdHMNb1peWVpWW0FAU1ZTV1tWV1NAP2BfWz8+V1dcWz1cV1w5OD9XU1tcYGhjZGNfYGxobWxnaGNgZGdjaCFkZThkYG1oITdkOCFoZGBcOHFsbT49V3FwbDw7XFw7Ojo5XGU2NTZlN2VkNyFlIiMiaSclJCNuJDU0aTRuaW40MyRuKGluI2kiZWU1aTNyblw9PG0hIHd4e3RwcX9+e356e3RxdXR4d3h1eXV4dIABfB95fHgfeSB4fHt1cSB/e3x/gAGDAYABf3yCAYMBGoMBggF/gAEdgwF/ggF+HBqDARsaHByDAR0dgAEeggEaGXkffH6CAYEBJiUnKCckcW0gcjIwKG5yMTAyKHIsMzJyMC5ydSB5KiksHoABH3IuLCwpKC0sLiwrKi8uMEFTUg==" name="Mesh" id="0:21">
+                <ContourMeshVertex x="-216.0" y="-361.0" u="0.0365" v="0.0407"><Weight values="255" indices="4"/></ContourMeshVertex>
+                <ContourMeshVertex x="-232.0" y="-347.0" u="0.0021" v="0.0585"><Weight values="255" indices="4"/></ContourMeshVertex>
+                <ContourMeshVertex x="-222.0" y="-313.0" u="0.0236" v="0.1018"><Weight values="255" indices="4"/></ContourMeshVertex>
+                <ContourMeshVertex x="-218.0" y="-222.0" u="0.0322" v="0.2176"><Weight values="255" indices="4"/></ContourMeshVertex>
+                <ContourMeshVertex x="-231.0" y="-201.0" u="0.0043" v="0.2443"><Weight values="255" indices="4"/></ContourMeshVertex>
+                <ContourMeshVertex x="-229.0" y="-175.0" u="0.0086" v="0.2774"><Weight values="255" indices="4"/></ContourMeshVertex>
+                <ContourMeshVertex x="-216.0" y="-163.0" u="0.0365" v="0.2926"><Weight values="255" indices="4"/></ContourMeshVertex>
+                <ContourMeshVertex x="-213.0" y="-124.0" u="0.0429" v="0.3422"><Weight values="255" indices="4"/></ContourMeshVertex>
+                <ContourMeshVertex x="-208.0" y="-118.0" u="0.0536" v="0.3499"><Weight values="255" indices="4"/></ContourMeshVertex>
+                <ContourMeshVertex x="-194.0" y="-122.0" u="0.0837" v="0.3448"><Weight values="255" indices="4"/></ContourMeshVertex>
+                <ContourMeshVertex x="-190.0" y="-147.0" u="0.0923" v="0.3130"><Weight values="255" indices="4"/></ContourMeshVertex>
+                <ContourMeshVertex x="-102.0" y="-16.0" u="0.2811" v="0.4796"><Weight values="18105" indices="1026"/></ContourMeshVertex>
+                <ContourMeshVertex x="-67.0" y="54.0" u="0.3562" v="0.5687"><Weight values="255" indices="2"/></ContourMeshVertex>
+                <ContourMeshVertex x="-51.0" y="124.0" u="0.3906" v="0.6578"><Weight values="20655" indices="258"/></ContourMeshVertex>
+                <ContourMeshVertex x="-48.0" y="240.0" u="0.3970" v="0.8053"><Weight values="255" indices="1"/></ContourMeshVertex>
+                <ContourMeshVertex x="-41.0" y="294.0" u="0.4120" v="0.8740"><Weight values="255" indices="1"/></ContourMeshVertex>
+                <ContourMeshVertex x="-36.0" y="303.0" u="0.4227" v="0.8855"><Weight values="255" indices="1"/></ContourMeshVertex>
+                <ContourMeshVertex x="-16.0" y="307.0" u="0.4657" v="0.8906"><Weight values="255" indices="1"/></ContourMeshVertex>
+                <ContourMeshVertex x="-12.0" y="316.0" u="0.4742" v="0.9020"><Weight values="255" indices="1"/></ContourMeshVertex>
+                <ContourMeshVertex x="-31.0" y="330.0" u="0.4335" v="0.9198"><Weight values="255" indices="1"/></ContourMeshVertex>
+                <ContourMeshVertex x="-44.0" y="331.0" u="0.4056" v="0.9211"><Weight values="255" indices="1"/></ContourMeshVertex>
+                <ContourMeshVertex x="-51.0" y="340.0" u="0.3906" v="0.9326"><Weight values="255" indices="1"/></ContourMeshVertex>
+                <ContourMeshVertex x="-50.0" y="350.0" u="0.3927" v="0.9453"><Weight values="255" indices="1"/></ContourMeshVertex>
+                <ContourMeshVertex x="-30.0" y="363.0" u="0.4356" v="0.9618"><Weight values="255" indices="1"/></ContourMeshVertex>
+                <ContourMeshVertex x="1.0" y="363.0" u="0.5021" v="0.9618"><Weight values="255" indices="1"/></ContourMeshVertex>
+                <ContourMeshVertex x="26.0" y="357.0" u="0.5558" v="0.9542"><Weight values="255" indices="1"/></ContourMeshVertex>
+                <ContourMeshVertex x="119.0" y="357.0" u="0.7554" v="0.9542"><Weight values="255" indices="1"/></ContourMeshVertex>
+                <ContourMeshVertex x="128.0" y="348.0" u="0.7747" v="0.9427"><Weight values="255" indices="1"/></ContourMeshVertex>
+                <ContourMeshVertex x="123.0" y="325.0" u="0.7639" v="0.9135"><Weight values="255" indices="1"/></ContourMeshVertex>
+                <ContourMeshVertex x="125.0" y="306.0" u="0.7682" v="0.8893"><Weight values="255" indices="1"/></ContourMeshVertex>
+                <ContourMeshVertex x="141.0" y="298.0" u="0.8026" v="0.8791"><Weight values="255" indices="1"/></ContourMeshVertex>
+                <ContourMeshVertex x="141.0" y="259.0" u="0.8026" v="0.8295"><Weight values="255" indices="1"/></ContourMeshVertex>
+                <ContourMeshVertex x="129.0" y="139.0" u="0.7768" v="0.6768"><Weight values="32895" indices="513"/></ContourMeshVertex>
+                <ContourMeshVertex x="107.0" y="41.0" u="0.7296" v="0.5522"><Weight values="255" indices="2"/></ContourMeshVertex>
+                <ContourMeshVertex x="124.0" y="48.0" u="0.7661" v="0.5611"><Weight values="255" indices="2"/></ContourMeshVertex>
+                <ContourMeshVertex x="146.0" y="78.0" u="0.8133" v="0.5992"><Weight values="255" indices="5"/></ContourMeshVertex>
+                <ContourMeshVertex x="152.0" y="100.0" u="0.8262" v="0.6272"><Weight values="255" indices="5"/></ContourMeshVertex>
+                <ContourMeshVertex x="129.0" y="114.0" u="0.7768" v="0.6450"><Weight values="12495" indices="258"/></ContourMeshVertex>
+                <ContourMeshVertex x="129.0" y="123.0" u="0.7768" v="0.6565"><Weight values="19890" indices="258"/></ContourMeshVertex>
+                <ContourMeshVertex x="136.0" y="129.0" u="0.7918" v="0.6641"><Weight values="27285" indices="517"/></ContourMeshVertex>
+                <ContourMeshVertex x="152.0" y="131.0" u="0.8262" v="0.6667"><Weight values="255" indices="5"/></ContourMeshVertex>
+                <ContourMeshVertex x="151.0" y="157.0" u="0.8240" v="0.6997"><Weight values="255" indices="5"/></ContourMeshVertex>
+                <ContourMeshVertex x="165.0" y="170.0" u="0.8541" v="0.7163"><Weight values="255" indices="5"/></ContourMeshVertex>
+                <ContourMeshVertex x="175.0" y="168.0" u="0.8755" v="0.7137"><Weight values="255" indices="5"/></ContourMeshVertex>
+                <ContourMeshVertex x="181.0" y="161.0" u="0.8884" v="0.7048"><Weight values="255" indices="5"/></ContourMeshVertex>
+                <ContourMeshVertex x="192.0" y="168.0" u="0.9120" v="0.7137"><Weight values="255" indices="5"/></ContourMeshVertex>
+                <ContourMeshVertex x="201.0" y="166.0" u="0.9313" v="0.7112"><Weight values="255" indices="5"/></ContourMeshVertex>
+                <ContourMeshVertex x="222.0" y="150.0" u="0.9764" v="0.6908"><Weight values="255" indices="5"/></ContourMeshVertex>
+                <ContourMeshVertex x="220.0" y="137.0" u="0.9721" v="0.6743"><Weight values="255" indices="5"/></ContourMeshVertex>
+                <ContourMeshVertex x="232.0" y="128.0" u="0.9979" v="0.6628"><Weight values="255" indices="5"/></ContourMeshVertex>
+                <ContourMeshVertex x="232.0" y="122.0" u="0.9979" v="0.6552"><Weight values="255" indices="5"/></ContourMeshVertex>
+                <ContourMeshVertex x="211.0" y="105.0" u="0.9528" v="0.6336"><Weight values="255" indices="5"/></ContourMeshVertex>
+                <ContourMeshVertex x="199.0" y="48.0" u="0.9270" v="0.5611"><Weight values="255" indices="5"/></ContourMeshVertex>
+                <ContourMeshVertex x="185.0" y="23.0" u="0.8970" v="0.5293"><Weight values="255" indices="5"/></ContourMeshVertex>
+                <ContourMeshVertex x="161.0" y="-2.0" u="0.8455" v="0.4975"><Weight values="16575" indices="1282"/></ContourMeshVertex>
+                <ContourMeshVertex x="133.0" y="-19.0" u="0.7854" v="0.4758"><Weight values="255" indices="2"/></ContourMeshVertex>
+                <ContourMeshVertex x="105.0" y="-28.0" u="0.7253" v="0.4644"><Weight values="255" indices="3"/></ContourMeshVertex>
+                <ContourMeshVertex x="116.0" y="-53.0" u="0.7489" v="0.4326"><Weight values="255" indices="3"/></ContourMeshVertex>
+                <ContourMeshVertex x="129.0" y="-68.0" u="0.7768" v="0.4135"><Weight values="255" indices="3"/></ContourMeshVertex>
+                <ContourMeshVertex x="129.0" y="-83.0" u="0.7768" v="0.3944"><Weight values="255" indices="3"/></ContourMeshVertex>
+                <ContourMeshVertex x="120.0" y="-95.0" u="0.7575" v="0.3791"><Weight values="255" indices="3"/></ContourMeshVertex>
+                <ContourMeshVertex x="109.0" y="-99.0" u="0.7339" v="0.3740"><Weight values="255" indices="3"/></ContourMeshVertex>
+                <ContourMeshVertex x="105.0" y="-118.0" u="0.7253" v="0.3499"><Weight values="255" indices="3"/></ContourMeshVertex>
+                <ContourMeshVertex x="94.0" y="-138.0" u="0.7017" v="0.3244"><Weight values="255" indices="3"/></ContourMeshVertex>
+                <ContourMeshVertex x="70.0" y="-159.0" u="0.6502" v="0.2977"><Weight values="255" indices="3"/></ContourMeshVertex>
+                <ContourMeshVertex x="33.0" y="-170.0" u="0.5708" v="0.2837"><Weight values="255" indices="3"/></ContourMeshVertex>
+                <ContourMeshVertex x="4.0" y="-166.0" u="0.5086" v="0.2888"><Weight values="255" indices="3"/></ContourMeshVertex>
+                <ContourMeshVertex x="-12.0" y="-174.0" u="0.4742" v="0.2786"><Weight values="255" indices="3"/></ContourMeshVertex>
+                <ContourMeshVertex x="-25.0" y="-162.0" u="0.4464" v="0.2939"><Weight values="255" indices="3"/></ContourMeshVertex>
+                <ContourMeshVertex x="-50.0" y="-155.0" u="0.3927" v="0.3028"><Weight values="255" indices="3"/></ContourMeshVertex>
+                <ContourMeshVertex x="-71.0" y="-143.0" u="0.3476" v="0.3181"><Weight values="255" indices="3"/></ContourMeshVertex>
+                <ContourMeshVertex x="-87.0" y="-127.0" u="0.3133" v="0.3384"><Weight values="255" indices="3"/></ContourMeshVertex>
+                <ContourMeshVertex x="-97.0" y="-108.0" u="0.2918" v="0.3626"><Weight values="255" indices="3"/></ContourMeshVertex>
+                <ContourMeshVertex x="-173.0" y="-203.0" u="0.1288" v="0.2417"><Weight values="255" indices="4"/></ContourMeshVertex>
+                <ContourMeshVertex x="-175.0" y="-223.0" u="0.1245" v="0.2163"><Weight values="255" indices="4"/></ContourMeshVertex>
+                <ContourMeshVertex x="-190.0" y="-233.0" u="0.0923" v="0.2036"><Weight values="255" indices="4"/></ContourMeshVertex>
+                <ContourMeshVertex x="-188.0" y="-300.0" u="0.0966" v="0.1183"><Weight values="255" indices="4"/></ContourMeshVertex>
+                <ContourMeshVertex x="-194.0" y="-357.0" u="0.0837" v="0.0458"><Weight values="255" indices="4"/></ContourMeshVertex>
+                <ContourMeshVertex x="-201.0" y="-364.0" u="0.0687" v="0.0369"><Weight values="255" indices="4"/></ContourMeshVertex>
+                <MeshVertex x="-189.0" y="-179.6" u="0.0944" v="0.2715"><Weight values="255" indices="4"/></MeshVertex>
+                <MeshVertex x="-167.0" y="-141.3" u="0.1416" v="0.3202"><Weight values="255" indices="4"/></MeshVertex>
+                <MeshVertex x="-35.0" y="-141.3" u="0.4249" v="0.3202"><Weight values="255" indices="3"/></MeshVertex>
+                <MeshVertex x="9.0" y="-141.3" u="0.5193" v="0.3202"><Weight values="255" indices="3"/></MeshVertex>
+                <MeshVertex x="53.0" y="-141.3" u="0.6137" v="0.3202"><Weight values="255" indices="3"/></MeshVertex>
+                <MeshVertex x="-57.0" y="-103.0" u="0.3777" v="0.3689"><Weight values="255" indices="3"/></MeshVertex>
+                <MeshVertex x="-13.0" y="-103.0" u="0.4721" v="0.3689"><Weight values="255" indices="3"/></MeshVertex>
+                <MeshVertex x="31.0" y="-103.0" u="0.5665" v="0.3689"><Weight values="255" indices="3"/></MeshVertex>
+                <MeshVertex x="75.0" y="-103.0" u="0.6609" v="0.3689"><Weight values="255" indices="3"/></MeshVertex>
+                <MeshVertex x="-79.0" y="-64.8" u="0.3305" v="0.4176"><Weight values="255" indices="3"/></MeshVertex>
+                <MeshVertex x="-35.0" y="-64.8" u="0.4249" v="0.4176"><Weight values="255" indices="3"/></MeshVertex>
+                <MeshVertex x="9.0" y="-64.8" u="0.5193" v="0.4176"><Weight values="255" indices="3"/></MeshVertex>
+                <MeshVertex x="53.0" y="-64.8" u="0.6137" v="0.4176"><Weight values="255" indices="3"/></MeshVertex>
+                <MeshVertex x="97.0" y="-64.8" u="0.7082" v="0.4176"><Weight values="255" indices="3"/></MeshVertex>
+                <MeshVertex x="-57.0" y="-26.5" u="0.3777" v="0.4663"><Weight values="255" indices="3"/></MeshVertex>
+                <MeshVertex x="-13.0" y="-26.5" u="0.4721" v="0.4663"><Weight values="255" indices="3"/></MeshVertex>
+                <MeshVertex x="31.0" y="-26.5" u="0.5665" v="0.4663"><Weight values="255" indices="3"/></MeshVertex>
+                <MeshVertex x="75.0" y="-26.5" u="0.6609" v="0.4663"><Weight values="255" indices="3"/></MeshVertex>
+                <MeshVertex x="-35.0" y="11.8" u="0.4249" v="0.5150"><Weight values="7650" indices="770"/></MeshVertex>
+                <MeshVertex x="9.0" y="11.8" u="0.5193" v="0.5150"><Weight values="7650" indices="770"/></MeshVertex>
+                <MeshVertex x="53.0" y="11.8" u="0.6137" v="0.5150"><Weight values="7650" indices="770"/></MeshVertex>
+                <MeshVertex x="97.0" y="11.8" u="0.7082" v="0.5150"><Weight values="7650" indices="770"/></MeshVertex>
+                <MeshVertex x="141.0" y="11.8" u="0.8026" v="0.5150"><Weight values="12240" indices="1282"/></MeshVertex>
+                <MeshVertex x="-13.0" y="50.1" u="0.4721" v="0.5637"><Weight values="255" indices="2"/></MeshVertex>
+                <MeshVertex x="31.0" y="50.1" u="0.5665" v="0.5637"><Weight values="255" indices="2"/></MeshVertex>
+                <MeshVertex x="75.0" y="50.1" u="0.6609" v="0.5637"><Weight values="255" indices="2"/></MeshVertex>
+                <MeshVertex x="163.0" y="50.1" u="0.8498" v="0.5637"><Weight values="255" indices="5"/></MeshVertex>
+                <MeshVertex x="-35.0" y="88.4" u="0.4249" v="0.6124"><Weight values="255" indices="2"/></MeshVertex>
+                <MeshVertex x="9.0" y="88.4" u="0.5193" v="0.6124"><Weight values="255" indices="2"/></MeshVertex>
+                <MeshVertex x="53.0" y="88.4" u="0.6137" v="0.6124"><Weight values="255" indices="2"/></MeshVertex>
+                <MeshVertex x="97.0" y="88.4" u="0.7082" v="0.6124"><Weight values="255" indices="2"/></MeshVertex>
+                <MeshVertex x="185.0" y="88.4" u="0.8970" v="0.6124"><Weight values="255" indices="5"/></MeshVertex>
+                <MeshVertex x="-13.0" y="126.6" u="0.4721" v="0.6611"><Weight values="22695" indices="258"/></MeshVertex>
+                <MeshVertex x="31.0" y="126.6" u="0.5665" v="0.6611"><Weight values="22695" indices="258"/></MeshVertex>
+                <MeshVertex x="75.0" y="126.6" u="0.6609" v="0.6611"><Weight values="22695" indices="258"/></MeshVertex>
+                <MeshVertex x="207.0" y="126.6" u="0.9442" v="0.6611"><Weight values="255" indices="5"/></MeshVertex>
+                <MeshVertex x="9.0" y="164.9" u="0.5193" v="0.7098"><Weight values="11730" indices="513"/></MeshVertex>
+                <MeshVertex x="53.0" y="164.9" u="0.6137" v="0.7098"><Weight values="11730" indices="513"/></MeshVertex>
+                <MeshVertex x="97.0" y="164.9" u="0.7082" v="0.7098"><Weight values="11730" indices="513"/></MeshVertex>
+                <MeshVertex x="-13.0" y="203.2" u="0.4721" v="0.7585"><Weight values="255" indices="1"/></MeshVertex>
+                <MeshVertex x="31.0" y="203.2" u="0.5665" v="0.7585"><Weight values="255" indices="1"/></MeshVertex>
+                <MeshVertex x="75.0" y="203.2" u="0.6609" v="0.7585"><Weight values="255" indices="1"/></MeshVertex>
+                <MeshVertex x="119.0" y="203.2" u="0.7554" v="0.7585"><Weight values="255" indices="1"/></MeshVertex>
+                <MeshVertex x="9.0" y="241.5" u="0.5193" v="0.8072"><Weight values="255" indices="1"/></MeshVertex>
+                <MeshVertex x="53.0" y="241.5" u="0.6137" v="0.8072"><Weight values="255" indices="1"/></MeshVertex>
+                <MeshVertex x="97.0" y="241.5" u="0.7082" v="0.8072"><Weight values="255" indices="1"/></MeshVertex>
+                <MeshVertex x="-13.0" y="279.8" u="0.4721" v="0.8559"><Weight values="255" indices="1"/></MeshVertex>
+                <MeshVertex x="31.0" y="279.8" u="0.5665" v="0.8559"><Weight values="255" indices="1"/></MeshVertex>
+                <MeshVertex x="75.0" y="279.8" u="0.6609" v="0.8559"><Weight values="255" indices="1"/></MeshVertex>
+                <MeshVertex x="119.0" y="279.8" u="0.7554" v="0.8559"><Weight values="255" indices="1"/></MeshVertex>
+                <MeshVertex x="9.0" y="318.0" u="0.5193" v="0.9046"><Weight values="255" indices="1"/></MeshVertex>
+                <MeshVertex x="53.0" y="318.0" u="0.6137" v="0.9046"><Weight values="255" indices="1"/></MeshVertex>
+                <MeshVertex x="97.0" y="318.0" u="0.7082" v="0.9046"><Weight values="255" indices="1"/></MeshVertex>
+                <!-- Tendon order is what the Weight indices count: 1 Root, 2 Spine, 3 Head, 4 ArmL, 5 ArmR -->
+                <Skin tx="310" ty="470" name="Skin">
+                    <Tendon boneId="0:40" xx="-0.188348" xy="-0.982102" yx="0.982102" yy="-0.188348" tx="349.00" ty="613.00" name="Root"/>
+                    <Tendon boneId="0:41" xx="-0.188348" xy="-0.982102" yx="0.982102" yy="-0.188348" tx="349.00" ty="613.00" name="Spine"/>
+                    <Tendon boneId="0:42" xx="-0.081916" xy="-0.996639" yx="0.996639" yy="-0.081916" tx="321.00" ty="467.00" name="Head"/>
+                    <Tendon boneId="0:44" xx="-0.603108" xy="-0.797659" yx="0.797659" yy="-0.603108" tx="221.00" ty="453.00" name="ArmL"/>
+                    <Tendon boneId="0:47" xx="0.351123" xy="0.936329" yx="-0.936329" yy="0.351123" tx="455.00" ty="469.00" name="ArmR"/>
+                </Skin>
+            </Mesh>
+        </Image>
+
+        <StateMachine name="State Machine 1" id="0:7">
+            <StateMachineLayer name="Layer 1" id="0:8">
+                <EntryState>
+                    <StateTransition stateToId="0:12"/>
+                </EntryState>
+                <AnimationState x="200" animationId="0:6" id="0:12"/>
+            </StateMachineLayer>
+        </StateMachine>
+
+        <LinearAnimation loopValue="loop" duration="120" name="Idle" id="0:6">
+            <KeyedObject objectId="0:41">
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="-0.05000" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.05000" frame="60" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.05000" frame="120" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:42">
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="0.02747" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.18747" frame="30" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.07747" frame="60" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.20747" frame="90" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.02747" frame="120" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:44">
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="0.66431" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00431" frame="18" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.66431" frame="36" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.00431" frame="54" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.66431" frame="72" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.94431" frame="96" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.66431" frame="120" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:47">
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="1.25710" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.83710" frame="45" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.97710" frame="70" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.83710" frame="95" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.25710" frame="120" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+
+    <ImageAsset file="boy-brush.png" name="boy-brush" id="0:60"/>
+</Rive>

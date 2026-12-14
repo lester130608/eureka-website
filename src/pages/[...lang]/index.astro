@@ -1,65 +1,228 @@
 ---
-// Home page. Welcome and intro paragraphs from the previous site, two calls to
-// action, the therapy and scholarship blocks, a daycare line and the donation form.
+// Home page (December 2026 version).
+// Flow: hero with the animated children, three programs, why Eureka,
+// scholarships, steps to enroll, shortcuts for parents, donation.
+// Texts are the `hm.*` keys in src/i18n/ui.ts (English drafts).
 import Base from '@/layouts/Base.astro';
+import Toon from '@/components/Toon.astro';
+import '@/styles/toons.css';
 import { t, href, getLang, langPaths } from '@/i18n/ui';
-import { donorbox } from '@/data/site';
+import { donorbox, tuition, hours } from '@/data/site';
 
 export const getStaticPaths = langPaths;
 const lang = getLang(Astro.params.lang);
+
+const share = parseInt(tuition.scholarshipShare, 10);
+const careFrom = hours.beforeCare.split(' - ')[0];
+const careUntil = hours.afterCare.split(' - ')[1];
+
+const paths = [
+  { n: 1, to: '/philosophy', bar: 'bg-blue', soft: 'bg-blue-soft', toon: 'doodle-building', move: 'wiggle', size: 'left:14%; top:4%; width:72%' },
+  { n: 2, to: '/therapy', bar: 'bg-orange', soft: 'bg-orange-soft', toon: 'doodle-heart-big', move: 'beat', size: 'left:22%; top:8%; width:56%' },
+  { n: 3, to: '/childcare', bar: 'bg-leaf', soft: 'bg-leaf-soft', toon: 'doodle-cat-yellow', move: 'wiggle', size: 'left:4%; top:18%; width:92%' },
+] as const;
+
+const whys = [
+  { n: 1, hand: 'hand-blue-1' },
+  { n: 2, hand: 'hand-orange-1' },
+  { n: 3, hand: 'hand-green' },
+  { n: 4, hand: 'hand-yellow' },
+] as const;
+
+const scholarships = ['home.sch.ftc', 'home.sch.feseo', 'home.sch.fesua', 'home.sch.pep', 'home.sch.elc'];
+
+const stepColors = ['bg-blue text-white', 'bg-orange text-white', 'bg-sun text-ink', 'bg-leaf text-white'];
+
+const shortcuts = [
+  { n: 1, to: '/calendar' },
+  { n: 2, to: '/parents' },
+  { n: 3, to: '/pay' },
+  { n: 4, to: '/portal' },
+];
 ---
 <Base lang={lang} path="/">
-  <section class="wrap flex flex-col items-center gap-5 pb-6 pt-16 text-center">
-    <h1 class="max-w-[900px] text-4xl leading-[1.1] sm:text-5xl">{t(lang, 'view_home.welcome')}</h1>
-    <p class="max-w-[820px] text-lg">{t(lang, 'view_home.first_paragraph')}</p>
-    <p class="max-w-[820px] text-lg">{t(lang, 'view_home.second_paragraph')}</p>
-    <div class="mt-2 flex flex-wrap justify-center gap-4">
-      <a href={href(lang, '/admissions')} class="btn btn-primary">{t(lang, 'home.cta_tour')}</a>
-      <a href={href(lang, '/parents')} class="btn btn-outline">{t(lang, 'home.cta_parents')}</a>
-    </div>
-  </section>
-  <div class="wrap pb-14">
-    <img src="/images/home-children.svg" alt="" width="1576" height="439" class="block h-auto w-full" />
-  </div>
-
-  <section class="bg-blue-soft">
-    <div class="wrap grid gap-6 py-16 md:grid-cols-2">
-      <div class="card relative flex flex-col items-start gap-5 overflow-hidden">
-        <span class="absolute inset-x-0 top-0 h-1.5 bg-blue" aria-hidden="true"></span>
-        <p class="text-lg text-ink">{t(lang, 'view_home.first_block')}</p>
-        <a href={href(lang, '/therapy')} class="btn btn-primary mt-auto">{t(lang, 'readmore')}</a>
-      </div>
-      <div class="card relative flex flex-col items-start gap-5 overflow-hidden">
-        <span class="absolute inset-x-0 top-0 h-1.5 bg-orange" aria-hidden="true"></span>
-        <div>
-          <p class="mb-3 text-lg text-ink">{t(lang, 'view_home.second_block')}</p>
-          <ul class="list-disc pl-6">
-            <li>{t(lang, 'home.sch.ftc')}</li>
-            <li>{t(lang, 'home.sch.feseo')}</li>
-            <li>{t(lang, 'home.sch.fesua')}</li>
-            <li>{t(lang, 'home.sch.pep')}</li>
-            <li>{t(lang, 'home.sch.elc')}</li>
-          </ul>
+  <!-- 1. Hero -->
+  <section data-stage class="relative overflow-hidden" style="background: linear-gradient(180deg, var(--color-blue-soft) 0%, #ffffff 100%);">
+    <div class="wrap grid items-center gap-10 pb-10 pt-12 lg:grid-cols-[1.05fr_1fr] lg:pt-16">
+      <div class="flex flex-col items-start gap-6" data-reveal>
+        <p class="eyebrow rounded-full bg-white px-4 py-2 shadow-[0_6px_18px_-8px_rgba(23,58,94,0.35)]">{t(lang, 'hm.eyebrow')}</p>
+        <h1 class="text-[2.6rem] leading-[1.06] sm:text-6xl">
+          {t(lang, 'hm.h1_a')} <span class="marker">{t(lang, 'hm.h1_mark')}</span> {t(lang, 'hm.h1_b')}
+        </h1>
+        <p class="max-w-[540px] text-xl">{t(lang, 'hm.lead')}</p>
+        <div class="flex flex-wrap gap-4">
+          <a href={href(lang, '/admissions')} class="btn btn-primary rounded-full px-8">{t(lang, 'home.cta_tour')}</a>
+          <a href={href(lang, '/scholarships')} class="btn btn-outline rounded-full bg-white px-8">{t(lang, 'hm.cta_scholarships')}</a>
         </div>
-        <a href={href(lang, '/scholarships')} class="btn btn-primary mt-auto">{t(lang, 'how_to_apply')}</a>
+      </div>
+
+      <div class="toon-now relative mx-auto aspect-[56/50] w-full max-w-[600px]">
+        <span class="absolute left-[10%] top-[16%] aspect-square w-[80%] rounded-full bg-sun-soft" aria-hidden="true"></span>
+        <span class="absolute right-[2%] top-[6%] aspect-square w-[30%] rounded-full bg-orange-soft" aria-hidden="true"></span>
+
+        <Toon name="doodle-cloud" move="drift" depth={-18} style="left:0; top:6%; width:22%" delay={0.5} />
+        <Toon name="doodle-sun-cloud" move="spin" depth={22} style="right:4%; top:0; width:30%" delay={0.3} />
+        <Toon name="doodle-cat-outline" move="wiggle" depth={-12} style="left:1%; top:21%; width:23%" delay={0.9} />
+        <Toon name="doodle-heart-big" move="beat" depth={28} style="right:9%; top:31%; width:11%" delay={1.1} />
+        <Toon name="doodle-heart-small" move="beat" depth={36} style="right:1%; top:24%; width:7%" delay={1.3} />
+        <Toon name="hand-pink-1" move="stamp" depth={10} style="left:25%; top:13%; width:6%" delay={1.5} />
+        <Toon name="hand-orange-1" move="stamp" depth={14} style="left:31%; top:3%; width:9%" delay={1.7} />
+        <Toon name="hand-blue-1" move="stamp" depth={18} style="left:43%; top:0; width:7%" delay={1.9} />
+        <Toon name="hand-yellow" move="stamp" depth={12} style="left:55%; top:10%; width:8%" delay={2.1} />
+        <Toon name="doodle-squiggle" move="wiggle" depth={-8} style="left:36%; bottom:-3%; width:26%" delay={1.2} />
+
+        <Toon name="girl-glasses" kid style="left:0; bottom:2%; width:27%" delay={0.4} />
+        <Toon name="girl-crayon" kid style="right:0; bottom:1%; width:38%" delay={0.9} />
+        <Toon name="boy-brush" kid style="left:27%; bottom:0; width:42%" />
+
+        <p class="absolute -bottom-9 left-0 right-0 text-center text-sm font-bold text-orange-deep">{t(lang, 'hm.play')}</p>
+      </div>
+    </div>
+    <div class="h-10"></div>
+  </section>
+
+  <!-- 2. Three programs -->
+  <section class="wrap py-16">
+    <h2 class="mx-auto mb-10 max-w-[720px] text-center text-4xl" data-reveal>{t(lang, 'hm.paths_title')}</h2>
+    <div class="grid gap-6 md:grid-cols-3">
+      {paths.map((p, i) => (
+        <a href={href(lang, p.to)} class="lift group relative flex flex-col overflow-hidden rounded-[22px] border border-line bg-white no-underline" data-reveal style={`--rd:${i * 0.12}s`}>
+          <span class={`absolute inset-x-0 top-0 h-2 ${p.bar}`} aria-hidden="true"></span>
+          <div class={`relative h-40 ${p.soft}`}>
+            <div class="relative mx-auto h-full w-40">
+              <Toon name={p.toon} move={p.move} style={p.size} delay={0.2 + i * 0.12} />
+            </div>
+          </div>
+          <div class="flex flex-1 flex-col items-start gap-2 p-7">
+            <span class="eyebrow">{t(lang, `hm.path${p.n}_tag`)}</span>
+            <h3 class="text-2xl">{t(lang, `hm.path${p.n}_title`)}</h3>
+            <p class="text-body">{t(lang, `hm.path${p.n}_text`)}</p>
+            <span class="mt-auto pt-3 font-bold text-blue-deep">{t(lang, `hm.path${p.n}_link`)} <span class="inline-block transition-transform group-hover:translate-x-1.5" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- 3. Why Eureka -->
+  <section class="bg-blue-soft">
+    <div class="wrap grid gap-12 py-20 lg:grid-cols-[0.9fr_1.1fr]">
+      <div class="flex flex-col gap-4" data-reveal>
+        <p class="eyebrow">{t(lang, 'hm.why_eyebrow')}</p>
+        <h2 class="text-4xl leading-[1.12]">{t(lang, 'hm.why_title')}</h2>
+      </div>
+      <div class="grid gap-5 sm:grid-cols-2">
+        {whys.map((w, i) => (
+          <div class="lift rounded-[20px] bg-white p-6" data-reveal style={`--rd:${i * 0.1}s`}>
+            <div class="relative mb-3 size-12">
+              <Toon name={w.hand} move="stamp" style="left:0; top:0; width:100%" delay={0.3 + i * 0.1} />
+            </div>
+            <h3 class="mb-1.5 text-xl">{t(lang, `hm.why${w.n}_title`)}</h3>
+            <p>{t(lang, `hm.why${w.n}_text`).replace('{before}', careFrom).replace('{after}', careUntil)}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
 
-  <section class="wrap flex flex-col items-center gap-4 pt-14 text-center">
-    <p class="text-xl font-semibold text-ink">{t(lang, 'home.childcare_line')}</p>
-    <a href={href(lang, '/childcare')} class="btn btn-outline">{t(lang, 'home.childcare_link')}</a>
+  <!-- 4. Scholarships -->
+  <section class="wrap py-20">
+    <div data-stage data-reveal class="relative grid items-end gap-8 overflow-hidden rounded-[32px] bg-ink px-8 pt-12 text-white md:px-14 lg:grid-cols-[1.25fr_0.75fr]">
+      <div class="flex flex-col items-start gap-5 pb-12">
+        <p class="text-sm font-bold uppercase tracking-[0.08em] text-sun">{t(lang, 'hm.sch_eyebrow')}</p>
+        <p class="text-white">
+          <span class="block text-[5.5rem] font-extrabold leading-none text-sun">+<span data-count={share}>{share}</span>%</span>
+          <span class="mt-2 block max-w-[520px] text-2xl font-bold leading-snug">{t(lang, 'hm.sch_title')}</span>
+        </p>
+        <p class="max-w-[520px] text-white/85">{t(lang, 'hm.sch_text')}</p>
+        <ul class="flex flex-wrap gap-2.5">
+          {scholarships.map((k) => <li class="rounded-full border border-white/30 bg-white/10 px-4 py-2 text-[15px] font-semibold">{t(lang, k)}</li>)}
+        </ul>
+        <div class="mt-2 flex flex-wrap gap-4">
+          <a href={href(lang, '/scholarships')} class="btn btn-sun rounded-full px-8">{t(lang, 'hm.sch_cta')}</a>
+          <a href={href(lang, '/tuition')} class="btn rounded-full border-2 border-white px-8 text-white hover:bg-white/10">{t(lang, 'hm.sch_tuition')}</a>
+        </div>
+      </div>
+      <div class="relative mx-auto hidden aspect-[30/26] w-full max-w-[340px] lg:block">
+        <span class="absolute bottom-[-30%] left-[5%] aspect-square w-[90%] rounded-full bg-white/10" aria-hidden="true"></span>
+        <Toon name="hand-orange-2" move="stamp" depth={14} style="left:6%; top:2%; width:17%" delay={0.5} />
+        <Toon name="hand-pink-2" move="stamp" depth={18} style="left:30%; top:14%; width:11%" delay={0.7} />
+        <Toon name="hand-blue-2" move="stamp" depth={12} style="right:8%; top:6%; width:13%" delay={0.9} />
+        <Toon name="palette" move="wiggle" depth={10} style="left:0; bottom:4%; width:30%" delay={0.6} />
+        <Toon name="girl-paint" kid style="right:0; bottom:0; width:80%" />
+      </div>
+    </div>
   </section>
 
-  <section class="wrap flex flex-col items-center gap-6 py-16">
-    <h2 class="text-3xl">{t(lang, 'home.donate_title')}</h2>
-    <iframe
-      src={donorbox.src}
-      name="donorbox"
-      title={t(lang, 'home.donate_title')}
-      loading="lazy"
-      allow="payment"
-      height="900"
-      class="w-full min-w-[250px] max-w-[500px] border-0"></iframe>
+  <!-- 5. Steps to enroll -->
+  <section class="wrap pb-20">
+    <div class="grid items-end gap-10 lg:grid-cols-[1fr_auto]">
+      <div>
+        <div class="mb-10 flex flex-col gap-3" data-reveal>
+          <p class="eyebrow">{t(lang, 'hm.steps_eyebrow')}</p>
+          <h2 class="text-4xl">{t(lang, 'hm.steps_title')}</h2>
+        </div>
+        <ol class="grid gap-5 sm:grid-cols-2">
+          {[1, 2, 3, 4].map((n, i) => (
+            <li class="lift flex gap-4 rounded-[20px] border border-line bg-white p-6" data-reveal style={`--rd:${i * 0.1}s`}>
+              <span class={`flex size-12 shrink-0 items-center justify-center rounded-full text-xl font-extrabold ${stepColors[i]}`}>{n}</span>
+              <div>
+                <h3 class="mb-1 text-xl">{t(lang, `hm.step${n}_title`)}</h3>
+                <p>{t(lang, `hm.step${n}_text`)}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <a href={href(lang, '/admissions/apply')} class="btn btn-primary mt-8 rounded-full px-8" data-reveal>{t(lang, 'hm.steps_cta')}</a>
+      </div>
+      <div data-stage data-reveal class="relative mx-auto hidden aspect-[26/34] w-[260px] lg:block">
+        <Toon name="doodle-flower" move="spin" depth={16} style="left:0; top:4%; width:30%" delay={0.4} />
+        <Toon name="doodle-numbers" move="float" depth={22} style="right:0; top:0; width:42%" delay={0.6} />
+        <Toon name="girl-chalk" kid style="left:6%; bottom:0; width:88%" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Shortcuts for parents -->
+  <section class="bg-sun-soft">
+    <div class="wrap grid items-end gap-10 py-20 lg:grid-cols-[auto_1fr]">
+      <div data-stage data-reveal class="relative mx-auto hidden aspect-[24/36] w-[230px] lg:block">
+        <Toon name="doodle-math" move="spin" depth={20} style="right:0; top:2%; width:30%" delay={0.4} />
+        <Toon name="boy-pencil" kid style="left:0; bottom:0; width:92%" />
+      </div>
+      <div>
+        <div class="mb-8 flex flex-col gap-3" data-reveal>
+          <p class="eyebrow text-orange-deep">{t(lang, 'hm.par_eyebrow')}</p>
+          <h2 class="text-4xl">{t(lang, 'hm.par_title')}</h2>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          {shortcuts.map((s, i) => (
+            <a href={href(lang, s.to)} class="lift group flex items-center justify-between gap-4 rounded-[18px] bg-white p-6 no-underline" data-reveal style={`--rd:${i * 0.08}s`}>
+              <span>
+                <strong class="block text-lg text-ink">{t(lang, `hm.par${s.n}`)}</strong>
+                <span class="text-body">{t(lang, `hm.par${s.n}_text`)}</span>
+              </span>
+              <span class="text-2xl font-bold text-blue-deep transition-transform group-hover:translate-x-1.5" aria-hidden="true">→</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Donation -->
+  <section class="wrap py-20">
+    <div class="flex flex-col items-center gap-5 rounded-[32px] border-2 border-dashed border-orange bg-orange-soft px-8 py-14 text-center" data-reveal>
+      <div class="relative size-16">
+        <Toon name="doodle-heart-big" move="beat" style="left:0; top:0; width:100%" delay={0.3} />
+      </div>
+      <h2 class="text-4xl">{t(lang, 'hm.donate_title')}</h2>
+      <p class="max-w-[560px] text-lg">{t(lang, 'hm.donate_text')}</p>
+      <a href={donorbox.page} target="_blank" rel="noopener" class="btn rounded-full bg-orange-deep px-10 text-white hover:bg-ink">{t(lang, 'hm.donate_cta')}</a>
+    </div>
   </section>
 </Base>
+
+<script>
+  import '@/scripts/toons.ts';
+</script>

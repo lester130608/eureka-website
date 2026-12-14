@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "summary": true,
+  "problems": [],
+  "artboards": [
+    {"name": "BoyBrush", "objects": 331, "types": {"AnimationState": 1, "AnyState": 1, "Artboard": 1, "Bone": 7, "ContourMeshVertex": 76, "CubicEaseInterpolator": 26, "EntryState": 1, "ExitState": 1, "Fill": 1, "Image": 1, "KeyFrameDouble": 26, "KeyedObject": 5, "KeyedProperty": 5, "LayoutComponentStyle": 1, "LinearAnimation": 1, "Mesh": 1, "MeshVertex": 44, "RootBone": 1, "Skin": 1, "SolidColor": 1, "StateMachine": 1, "StateMachineLayer": 1, "StateTransition": 1, "Tendon": 6, "Weight": 120}}
+  ],
+  "events": [],
+  "roots": {"objects": 2, "types": {"Backboard": 1, "ImageAsset": 1}}
+}

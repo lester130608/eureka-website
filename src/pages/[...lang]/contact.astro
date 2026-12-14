@@ -1,41 +1,48 @@
 ---
+// Contact: the form, the school's details and a map.
 import Base from '@/layouts/Base.astro';
 import PageHero from '@/components/PageHero.astro';
 import ContactForm from '@/components/ContactForm.astro';
-import { t, href, getLang, langPaths } from '@/i18n/ui';
+import { t, getLang, langPaths } from '@/i18n/ui';
+import { site, office, mapEmbed } from '@/data/site';
 
 export const getStaticPaths = langPaths;
 const lang = getLang(Astro.params.lang);
 ---
-<Base lang={lang} path="/contact" title={t(lang, 'menu.ContactUs')}>
-  <PageHero
-    title={t(lang, 'contact.ContactUs')}
-    image="/images/contact-hero.jpg"
-    crumbs={[{ label: t(lang, 'menu.Home'), href: href(lang, '/') }, { label: t(lang, 'menu.ContactUs') }]}
-  />
-  <div class="wrap max-w-[860px] py-14">
-    <ContactForm lang={lang} />
-  </div>
-  <section class="bg-blue-soft">
-    <div class="wrap grid gap-8 py-16 md:grid-cols-3">
-      <div class="flex flex-col gap-2">
-        <span class="h-1.5 w-10 rounded-full bg-blue" aria-hidden="true"></span>
-        <h2 class="text-2xl">{t(lang, 'menu.Philosophy')}</h2>
-        <p class="whitespace-pre-line">{t(lang, 'view_philosophy.first_paragraph')}</p>
+<Base lang={lang} path="/contact" title={t(lang, 'ct.title')}>
+  <PageHero kid="boy-brush" title={t(lang, 'ct.title')} lead={t(lang, 'ct.lead')} />
+
+  <section class="wrap grid gap-8 py-16 lg:grid-cols-[1.15fr_0.85fr]">
+    <div class="card" data-reveal>
+      <h2 class="mb-5 text-3xl">{t(lang, 'ct.write')}</h2>
+      <ContactForm lang={lang} />
+    </div>
+    <div class="flex flex-col gap-4">
+      <div class="lift rounded-[20px] bg-blue-soft p-6" data-reveal style="--rd:0.08s">
+        <span class="eyebrow">{t(lang, 'ct.phone')}</span>
+        <a class="block text-2xl font-extrabold text-ink no-underline" href={site.phoneHref}>{site.phone}</a>
+        <span>{t(lang, 'footer.fax')}: {site.fax}</span>
       </div>
-      <div class="flex flex-col gap-2">
-        <span class="h-1.5 w-10 rounded-full bg-orange" aria-hidden="true"></span>
-        <h2 class="text-2xl">{t(lang, 'menu.Theraphy')}</h2>
-        <p class="whitespace-pre-line">{t(lang, 'view_therapy.first_paragraph')}</p>
+      <div class="lift rounded-[20px] bg-orange-soft p-6" data-reveal style="--rd:0.16s">
+        <span class="eyebrow text-orange-deep">{t(lang, 'ct.email')}</span>
+        <a class="block break-all text-xl font-extrabold text-ink no-underline" href={`mailto:${site.email}`}>{site.email}</a>
       </div>
-      <div class="flex flex-col gap-2">
-        <span class="h-1.5 w-10 rounded-full bg-leaf" aria-hidden="true"></span>
-        <h2 class="text-2xl">{t(lang, 'view_scholarships.title')}</h2>
-        <p>{t(lang, 'view_scholarships.description')}</p>
-        <p>{t(lang, 'view_scholarships.florida_tax_credit')}</p>
-        <p>{t(lang, 'view_scholarships.gardiner_scholarship')}</p>
-        <p>{t(lang, 'view_scholarships.john_mcKay_scholarship')}</p>
+      <div class="lift rounded-[20px] bg-leaf-soft p-6" data-reveal style="--rd:0.24s">
+        <span class="eyebrow text-leaf-deep">{t(lang, 'ct.address')}</span>
+        <strong class="block text-xl text-ink">{site.address.street}<br />{site.address.city}</strong>
+      </div>
+      <div class="lift rounded-[20px] bg-sun-soft p-6" data-reveal style="--rd:0.32s">
+        <span class="eyebrow text-ink">{t(lang, 'ct.hours')}</span>
+        <strong class="block text-xl text-ink">{office.days}<br />{office.hours}</strong>
+      </div>
+      <div class="flex gap-3" data-reveal style="--rd:0.4s">
+        <a class="btn btn-outline" href={site.social.facebook} rel="noopener">Facebook</a>
+        <a class="btn btn-outline" href={site.social.instagram} rel="noopener">Instagram</a>
       </div>
     </div>
+  </section>
+
+  <section class="wrap pb-20" data-reveal>
+    <iframe src={mapEmbed} title={t(lang, 'ct.map')} loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="band h-[420px] w-full border-0"></iframe>
   </section>
 </Base>

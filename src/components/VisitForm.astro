@@ -1,0 +1,91 @@
+---
+// "Request a visit" form on the Admissions page. Sends through EmailJS using the
+// Contact Us template, with the interest set to "School visit" and the preferred
+// day and time written into the message, so the office gets it like any other request.
+import FormStatus from '@/components/FormStatus.astro';
+import { t, type Lang } from '@/i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const f = (key: string) => t(lang, `vf.${key}`);
+const times = ['morning', 'midday', 'afternoon'];
+---
+<form id="visit-form" data-sending={f('sending')} class="flex flex-col gap-5">
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div class="field">
+      <label for="vf-name">{f('name')} *</label>
+      <input class="input" id="vf-name" name="name" type="text" autocomplete="name" required />
+    </div>
+    <div class="field">
+      <label for="vf-phone">{f('phone')} *</label>
+      <input class="input" id="vf-phone" name="phone" type="tel" autocomplete="tel" placeholder="(305) 555-1234" required />
+    </div>
+  </div>
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div class="field">
+      <label for="vf-email">{f('email')} *</label>
+      <input class="input" id="vf-email" name="email" type="email" autocomplete="email" required />
+    </div>
+    <div class="field">
+      <label for="vf-child">{f('child')}</label>
+      <input class="input" id="vf-child" name="child" type="text" placeholder={f('child_hint')} />
+    </div>
+  </div>
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div class="field">
+      <label for="vf-day">{f('day')} *</label>
+      <input class="input" id="vf-day" name="day" type="date" required />
+    </div>
+    <div class="field">
+      <label for="vf-time">{f('time')} *</label>
+      <select class="input" id="vf-time" name="time" required>
+        {times.map((k) => <option value={t('en', `vf.time_${k}`)}>{f(`time_${k}`)}</option>)}
+      </select>
+    </div>
+  </div>
+  <div class="field">
+    <label for="vf-notes">{f('notes')}</label>
+    <textarea class="input py-3" id="vf-notes" name="notes" rows="3"></textarea>
+  </div>
+  <button type="submit" class="btn btn-primary self-start">{f('send')}</button>
+  <p class="text-[15px]">{f('after')}</p>
+  <FormStatus successTitle={f('ok_title')} successText={f('ok_text')} errorTitle={f('err_title')} errorText={f('err_text')} />
+</form>
+
+<script>
+  import { wireForm, submittedAt } from '@/scripts/send-form';
+  import { emailjs } from '@/data/site';
+
+  const form = document.querySelector<HTMLFormElement>('#visit-form');
+  if (form) {
+    // Visits are on weekdays, from tomorrow on.
+    const day = form.querySelector<HTMLInputElement>('#vf-day');
+    if (day) {
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const pad = (n: number) => String(n).padStart(2, '0');
+      // Local date, not UTC: toISOString() skips a day in the evening.
+      day.min = `${tomorrow.getFullYear()}-${pad(tomorrow.getMonth() + 1)}-${pad(tomorrow.getDate())}`;
+      day.addEventListener('input', () => {
+        const picked = new Date(day.value + 'T12:00:00').getDay();
+        day.setCustomValidity(picked === 0 || picked === 6 ? (form.dataset.weekday ?? 'Please pick a weekday.') : '');
+      });
+    }
+    wireForm(form, emailjs.contactTemplate, (data) => {
+      const get = (k: string) => String(data.get(k) ?? '').trim();
+      const when = new Date(get('day') + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+      return {
+        from_name: get('name'),
+        from_email: get('email'),
+        from_phone: get('phone'),
+        interest: 'SCHOOL VISIT REQUEST',
+        message: [
+          `Visit requested for: ${when}, ${get('time')}`,
+          `Child (age or grade): ${get('child') || 'not given'}`,
+          `Notes: ${get('notes') || 'none'}`,
+        ].join('\n'),
+        submitted_at: submittedAt(),
+      };
+    });
+  }
+</script>

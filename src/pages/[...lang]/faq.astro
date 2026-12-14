@@ -1,27 +1,38 @@
 ---
+// Frequently asked questions. Texts are the fq.* keys in src/i18n/ui.ts.
 import Base from '@/layouts/Base.astro';
 import PageHero from '@/components/PageHero.astro';
+import Cta from '@/components/Cta.astro';
 import { t, href, getLang, langPaths } from '@/i18n/ui';
+import { site, office, hours } from '@/data/site';
 
 export const getStaticPaths = langPaths;
 const lang = getLang(Astro.params.lang);
-const questions = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+const fill = (text: string) => text
+  .replace('{phone}', site.phone).replace('{email}', site.email)
+  .replace('{days}', office.days).replace('{hours}', office.hours)
+  .replace('{before}', hours.beforeCare.split(' - ')[0]).replace('{after}', hours.afterCare.split(' - ')[1]);
+const links: Record<number, string> = { 3: '/admissions', 5: '/tuition', 6: '/scholarships', 8: '/calendar', 9: '/childcare' };
+const linkText: Record<number, string> = { 3: 'nav2.enroll', 5: 'nav2.tuition', 6: 'nav2.scholarships', 8: 'nav2.calendar', 9: 'nav2.daycare' };
+const colors = ['bg-blue', 'bg-orange', 'bg-sun', 'bg-leaf'];
 ---
-<Base lang={lang} path="/faq" title={t(lang, 'menu.FAQ')}>
-  <PageHero
-    title={t(lang, 'menu.FAQ')}
-    image="/images/faq-hero.jpg"
-    crumbs={[{ label: t(lang, 'menu.Home'), href: href(lang, '/') }, { label: t(lang, 'menu.ContactUs'), href: href(lang, '/contact') }]}
-  />
-  <div class="wrap flex max-w-[860px] flex-col gap-3 py-14">
-    {questions.map((n) => (
-      <details class="card group p-0">
-        <summary class="flex min-h-14 cursor-pointer items-center justify-between gap-4 px-6 py-4 text-lg font-bold text-ink">
-          {t(lang, `faq.question${n}`)}
-          <span class="text-2xl text-orange-deep group-open:rotate-45" aria-hidden="true">+</span>
+<Base lang={lang} path="/faq" title={t(lang, 'fq.title')}>
+  <PageHero kid="girl-crayon" title={t(lang, 'fq.title')} lead={t(lang, 'fq.lead')} />
+  <div class="wrap flex max-w-[860px] flex-col gap-3 py-16">
+    {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n, i) => (
+      <details class="card group relative overflow-hidden p-0" data-reveal style={`--rd:${Math.min(i, 5) * 0.05}s`}>
+        <summary class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-4 pl-8 pr-6 text-lg font-bold text-ink">
+          <span class={`absolute inset-y-0 left-0 w-2 ${colors[i % 4]}`} aria-hidden="true"></span>
+          {t(lang, `fq.q${n}`)}
+          <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-blue-soft text-2xl text-blue-deep transition-transform group-open:rotate-45" aria-hidden="true">+</span>
         </summary>
-        <p class="whitespace-pre-line px-6 pb-5">{t(lang, `faq.answer${n}`)}</p>
+        <div class="flex flex-col items-start gap-2 pb-6 pl-8 pr-6">
+          <p>{fill(t(lang, `fq.a${n}`))}</p>
+          {links[n] && <a class="font-bold" href={href(lang, links[n])}>{t(lang, linkText[n])} <span aria-hidden="true">→</span></a>}
+        </div>
       </details>
     ))}
+    <p class="mt-6 text-center text-lg" data-reveal>{t(lang, 'fq.more')} <a class="font-bold" href={href(lang, '/contact')}>{t(lang, 'nav2.contact')} <span aria-hidden="true">→</span></a></p>
   </div>
+  <Cta lang={lang} kid="girl-paint" />
 </Base>

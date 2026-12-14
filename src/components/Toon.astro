@@ -1,0 +1,33 @@
+---
+// One piece of the children illustration (public/images/cartoons).
+// `kid` pieces sway, lean toward the cursor and jump when clicked.
+// Other pieces (doodles, hand prints) pop in and float.
+// The movement itself is defined in src/styles/toons.css and src/scripts/toons.ts.
+import pieces from '@/data/cartoons.json';
+
+interface Props {
+  name: keyof typeof pieces;
+  /** Position and size, e.g. "left:10%; bottom:0; width:30%". */
+  style?: string;
+  kid?: boolean;
+  /** Kind of movement for doodles. */
+  move?: 'float' | 'spin' | 'drift' | 'beat' | 'wiggle' | 'stamp';
+  /** Seconds before the piece appears or starts moving. */
+  delay?: number;
+  /** How much the piece follows the cursor, in pixels. */
+  depth?: number;
+}
+const { name, style = '', kid = false, move = 'float', delay = 0, depth = 0 } = Astro.props;
+const p = pieces[name];
+---
+{kid ? (
+  <span class="toon toon-kid" data-kid style={`${style}; --d:${delay}s`} aria-hidden="true">
+    <span class="toon-jump">
+      <img src={`/images/cartoons/${name}.svg`} alt="" width={p.w} height={p.h} draggable="false" />
+    </span>
+  </span>
+) : (
+  <span class="toon toon-par" data-depth={depth} style={style} aria-hidden="true">
+    <img class={`toon-doodle toon-${move}`} style={`--d:${delay}s`} src={`/images/cartoons/${name}.svg`} alt="" width={p.w} height={p.h} loading="lazy" draggable="false" />
+  </span>
+)}

@@ -7,3 +7,4 @@ dist/
 .vercel/
 catalogo/
 _to_delete/
+_backup-*/

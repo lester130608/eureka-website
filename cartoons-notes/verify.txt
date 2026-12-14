@@ -1,0 +1,2 @@
+[17:06:55.954] rive  verified (0 bytes, 14ms, 0 errors, 0 warnings)
+[17:06:55.954] rive  not signed in, so no .riv file is saved. To publish one for an app or a web page, or open the project in the Rive Editor, run: rive login

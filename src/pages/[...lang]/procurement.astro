@@ -8,8 +8,8 @@ const lang = getLang(Astro.params.lang);
 const paragraphs = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh'];
 ---
 <Base lang={lang} path="/procurement" title={t(lang, 'menu.Procurement')}>
-  <PageHero title={t(lang, 'menu.Procurement')} image="/images/procurement-hero.jpg" />
-  <div class="wrap prose-eureka py-14">
+  <PageHero kid="boy-pencil" title={t(lang, 'menu.Procurement')} lead={t(lang, 'pr.lead')} />
+  <div class="wrap prose-eureka max-w-[900px] py-14" data-reveal>
     <h2 class="!mt-0">{t(lang, 'procurement.greetings')}</h2>
     {paragraphs.map((p) => <p>{t(lang, `procurement.${p}_paragraph`)}</p>)}
     <a href="/docs/NSLP Vended RFP and Contract.pdf" download class="btn btn-primary">{t(lang, 'learn_more')}</a>

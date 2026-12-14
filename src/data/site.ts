@@ -73,6 +73,8 @@ export const scholarshipCards = [
 export const donorbox = {
   title: 'Support Our Summer Program',
   src: 'https://donorbox.org/embed/summer-camp-at-eureka-academy?',
+  /** Campaign page, opened by the Donate button on the home page. */
+  page: 'https://donorbox.org/summer-camp-at-eureka-academy',
 };
 
 export const grades = ['Pre-K', 'K', '1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th', '10th', '11th', '12th'];
@@ -83,4 +85,31 @@ export const emailjs = {
   publicKey: 'QvcnQenEgsjwkKlHV',
   contactTemplate: 'template_mv8mtpa',
   interestTemplate: 'template_fomkbd3',
+};
+
+// Office hours for visits and calls (from the FAQ of the previous site).
+export const office = { days: 'Monday to Friday', hours: '9:00 a.m. - 4:00 p.m.' };
+
+// Map shown on the Contact page.
+export const mapEmbed = 'https://www.google.com/maps?q=9745+SW+184th+St,+Palmetto+Bay,+FL+33157&output=embed';
+
+// Scholarships Eureka accepts (December 2026). `key` points to texts in ui.ts (sc.<key>.*).
+// Sources: Florida DOE private school directory and Eureka's 2027-2028 compliance survey;
+// program pages on stepupforstudents.org.
+export const scholarships = [
+  { key: 'private', codes: 'FTC · FES-EO', color: 'bg-blue', toon: 'hand-blue-1', link: 'https://www.stepupforstudents.org/scholarships/private-school/' },
+  { key: 'ua', codes: 'FES-UA', color: 'bg-orange', toon: 'hand-orange-1', link: 'https://www.stepupforstudents.org/scholarships/unique-abilities/' },
+  { key: 'pep', codes: 'PEP', color: 'bg-sun', toon: 'hand-yellow', link: 'https://www.stepupforstudents.org/scholarships/personalized-education-program/' },
+  { key: 'elc', codes: 'School Readiness · VPK', color: 'bg-leaf', toon: 'hand-green', link: '' },
+] as const;
+
+// Companies that provide each therapy at the school. Shown on the Therapy page
+// when a visitor clicks "Partner provider". Leave `name` empty until confirmed.
+export const therapyProviders: Record<string, { name: string; address?: string; phone?: string; website?: string }> = {
+  // Contact details from dttcoaching.com (Palmetto Bay office), December 2026.
+  aba: { name: 'DTT Coaching Services LLC', address: '9745 SW 184th St, Palmetto Bay, FL 33157', phone: '786 701 2401', website: 'https://dttcoaching.com' },
+  // Lester, 7 Dec 2026: show DTT's address and phone for speech (DTT gives the information
+  // about speech when it has to do with the school); no website.
+  speech: { name: 'CL Speech Therapy, LLC', address: '9745 SW 184th St, Palmetto Bay, FL 33157', phone: '786 701 2401' },
+  ot: { name: '' },
 };

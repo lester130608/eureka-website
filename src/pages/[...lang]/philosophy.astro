@@ -1,17 +1,45 @@
 ---
+// Our philosophy: three pillars and a closing line.
 import Base from '@/layouts/Base.astro';
 import PageHero from '@/components/PageHero.astro';
+import Cta from '@/components/Cta.astro';
+import Toon from '@/components/Toon.astro';
 import { t, href, getLang, langPaths } from '@/i18n/ui';
 
 export const getStaticPaths = langPaths;
 const lang = getLang(Astro.params.lang);
+const pillars = [
+  { n: 1, toon: 'doodle-numbers', soft: 'bg-blue-soft', bar: 'bg-blue', size: 'left:10%; top:34%; width:80%' },
+  { n: 2, toon: 'doodle-flower', soft: 'bg-leaf-soft', bar: 'bg-leaf', size: 'left:24%; top:14%; width:52%' },
+  { n: 3, toon: 'doodle-heart-big', soft: 'bg-orange-soft', bar: 'bg-orange', size: 'left:26%; top:12%; width:48%' },
+] as const;
 ---
-<Base lang={lang} path="/philosophy" title={t(lang, 'menu.Philosophy')}>
-  <PageHero title={t(lang, 'view_philosophy.title')} image="/images/philosophy-hero.jpg" />
-  <div class="wrap prose-eureka py-14">
-    <p>{t(lang, 'view_philosophy.first_paragraph')}</p>
-    <p>{t(lang, 'view_philosophy.second_paragraph')}</p>
-    <p>{t(lang, 'view_philosophy.third_paragraph')}</p>
-    <a href={href(lang, '/contact')} class="btn btn-primary">{t(lang, 'learn_more')}</a>
-  </div>
+<Base lang={lang} path="/philosophy" title={t(lang, 'ph.title')}>
+  <PageHero kid="boy-brush" title={t(lang, 'ph.title')} lead={t(lang, 'ph.lead')} />
+
+  <section class="wrap grid gap-6 py-16 md:grid-cols-3">
+    {pillars.map((p, i) => (
+      <div class="lift relative overflow-hidden rounded-[22px] border border-line bg-white" data-reveal style={`--rd:${i * 0.12}s`}>
+        <span class={`absolute inset-x-0 top-0 h-2 ${p.bar}`} aria-hidden="true"></span>
+        <div class={`h-36 ${p.soft}`}>
+          <div class="relative mx-auto h-full w-36">
+            <Toon name={p.toon} move="wiggle" style={p.size} delay={0.2 + i * 0.12} />
+          </div>
+        </div>
+        <div class="flex flex-col gap-2 p-7">
+          <h2 class="text-2xl">{t(lang, `ph.p${p.n}_title`)}</h2>
+          <p>{t(lang, `ph.p${p.n}_text`)}</p>
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <section class="bg-sun-soft">
+    <div class="wrap flex flex-col items-center gap-6 py-16 text-center" data-reveal>
+      <p class="max-w-[820px] text-3xl font-bold leading-snug text-ink">{t(lang, 'ph.quote')}</p>
+      <a href={href(lang, '/therapy')} class="btn btn-primary">{t(lang, 'ph.more')}</a>
+    </div>
+  </section>
+
+  <Cta lang={lang} kid="girl-chalk" />
 </Base>

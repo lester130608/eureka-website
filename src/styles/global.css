@@ -37,19 +37,22 @@
 
 @layer components {
   .wrap { @apply mx-auto w-full max-w-[1160px] px-5 sm:px-8; }
-  .btn { @apply inline-flex min-h-12 items-center justify-center rounded-[10px] px-6 text-base font-bold no-underline transition-colors; }
+  .btn { @apply inline-flex min-h-12 items-center justify-center rounded-full px-7 text-base font-bold no-underline transition-colors; }
   .btn-primary { @apply bg-blue-deep text-white hover:bg-ink; }
   .btn-outline { @apply border-2 border-blue-deep text-blue-deep hover:bg-blue-soft; }
   .btn-sun { @apply bg-sun text-ink hover:bg-white; }
   .eyebrow { @apply text-sm font-bold uppercase tracking-[0.08em] text-blue-deep; }
-  .card { @apply rounded-[14px] border border-line bg-white p-7; }
+  .card { @apply rounded-[20px] border border-line bg-white p-7; }
   .prose-eureka p { @apply mb-5 max-w-[70ch] whitespace-pre-line; }
   .prose-eureka h2 { @apply mt-12 mb-4 text-3xl; }
   .prose-eureka ul { @apply mb-5 list-disc pl-6; }
   .field { @apply flex flex-col gap-1.5; }
   .field > label, .legend { @apply text-[15px] font-bold text-ink; }
-  .input { @apply min-h-12 w-full rounded-[10px] border-2 border-line bg-white px-4 text-ink; font: inherit; }
+  .input { @apply min-h-12 w-full rounded-[14px] border-2 border-line bg-white px-4 text-ink; font: inherit; }
   .input:focus { @apply border-blue-deep; }
   .choice { @apply flex min-h-11 items-center gap-3 font-medium; }
   .choice input { @apply size-5 accent-blue-deep; }
+  .band { @apply relative overflow-hidden rounded-[32px]; }
+  .chip { @apply inline-flex items-center rounded-full bg-blue-soft px-4 py-1.5 text-[15px] font-bold text-blue-deep; }
+  .dot { @apply flex size-12 shrink-0 items-center justify-center rounded-full text-xl font-extrabold; }
 }

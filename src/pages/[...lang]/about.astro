@@ -1,45 +1,74 @@
 ---
+// Who we are: the school in a few lines, four facts, and the two policies
+// the State of Florida requires private schools to publish.
 import Base from '@/layouts/Base.astro';
 import PageHero from '@/components/PageHero.astro';
-import { t, href, getLang, langPaths } from '@/i18n/ui';
-import { site } from '@/data/site';
+import Cta from '@/components/Cta.astro';
+import { t, getLang, langPaths } from '@/i18n/ui';
+import { site, tuition } from '@/data/site';
 
 export const getStaticPaths = langPaths;
 const lang = getLang(Astro.params.lang);
 const items = [1, 2, 3, 4, 5, 6, 7, 8];
+const facts = [
+  { big: t(lang, 'ab.fact1'), text: t(lang, 'ab.fact1_text'), color: 'text-blue-deep' },
+  { big: t(lang, 'ab.fact2'), text: t(lang, 'ab.fact2_text'), color: 'text-orange-deep' },
+  { big: t(lang, 'ab.fact3'), text: t(lang, 'ab.fact3_text'), color: 'text-leaf-deep' },
+  { big: `+${tuition.scholarshipShare}`, text: t(lang, 'ab.fact4_text'), color: 'text-ink' },
+];
 ---
-<Base lang={lang} path="/about" title={t(lang, 'menu.AboutUs')}>
-  <PageHero title={t(lang, 'view_about.title')} image="/images/about-hero.jpg" />
-  <div class="wrap py-14">
-    <div class="grid items-start gap-10 md:grid-cols-[220px_1fr]">
-      <img src="/images/eureka-logo.png" alt="" width="250" height="91" class="h-auto w-[220px]" />
-      <div class="prose-eureka">
-        <p>{t(lang, 'view_about.first_paragraph')}</p>
-        <p>{t(lang, 'view_about.second_paragraph')}</p>
-        <a href={href(lang, '/contact')} class="btn btn-primary">{t(lang, 'learn_more')}</a>
+<Base lang={lang} path="/about" title={t(lang, 'ab.title')}>
+  <PageHero kid="girl-crayon" title={t(lang, 'ab.title')} lead={t(lang, 'ab.lead')} />
+
+  <section class="wrap grid gap-12 py-16 lg:grid-cols-[1.1fr_0.9fr]">
+    <div class="flex flex-col gap-5" data-reveal>
+      <h2 class="text-4xl leading-[1.12]">{t(lang, 'ab.story_title')}</h2>
+      <p class="text-lg">{t(lang, 'ab.story_1')}</p>
+      <p class="text-lg">{t(lang, 'ab.story_2')}</p>
+      <p class="text-lg">{t(lang, 'ab.story_3')}</p>
+    </div>
+    <div class="grid grid-cols-2 gap-4 self-start">
+      {facts.map((f, i) => (
+        <div class="lift rounded-[20px] bg-blue-soft p-6" data-reveal style={`--rd:${i * 0.1}s`}>
+          <strong class={`block text-3xl font-extrabold ${f.color}`}>{f.big}</strong>
+          <span>{f.text}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <Cta lang={lang} kid="boy-pencil" />
+
+  <section class="bg-blue-soft">
+    <div class="wrap py-16">
+      <div class="mb-8" data-reveal>
+        <h2 class="text-3xl">{t(lang, 'ab.policies')}</h2>
+        <p>{t(lang, 'ab.policies_text')}</p>
+      </div>
+      <div class="grid gap-6 lg:grid-cols-2">
+        <div class="card prose-eureka" data-reveal>
+          <h3 class="mb-3 text-2xl">{t(lang, 'view_about.missconduct_title')}</h3>
+          <p>{t(lang, 'view_about.missconduct_first_paragraph')}</p>
+          <p>{t(lang, 'view_about.missconduct_second_paragraph')}</p>
+          <ul class="font-semibold text-ink">
+            {items.map((n) => <li>{t(lang, `view_about.missconduct_item_${n}`)}</li>)}
+          </ul>
+          <p>{t(lang, 'view_about.missconduct_third_paragraph')} <strong class="text-ink">{t(lang, 'view_about.missconduct_fourth_paragraph')}</strong></p>
+          <p>{t(lang, 'view_about.missconduct_fifth_paragraph')}</p>
+          <dl class="grid max-w-md grid-cols-[auto_1fr] gap-x-4 gap-y-1 rounded-[14px] bg-blue-soft p-5">
+            <dt class="font-bold text-ink">{t(lang, 'view_about.name')}:</dt><dd>{site.misconductContact.name}</dd>
+            <dt class="font-bold text-ink">{t(lang, 'view_about.title_2')}:</dt><dd>{site.misconductContact.title}</dd>
+            <dt class="font-bold text-ink">{t(lang, 'view_about.phone')}:</dt><dd>{site.misconductContact.phone}</dd>
+          </dl>
+        </div>
+        <div class="card prose-eureka self-start" data-reveal style="--rd:0.1s">
+          <h3 class="mb-3 text-2xl">{t(lang, 'view_about.conduct_title')}</h3>
+          <p>{t(lang, 'view_about.conduct_first_paragraph')}</p>
+          <p>{t(lang, 'view_about.conduct_second_paragraph')}</p>
+          <p>{t(lang, 'view_about.conduct_third_paragraph')}</p>
+          <a href="/docs/Ethical Conduct - Eureka.pdf" download class="btn btn-primary">{t(lang, 'learn_more')}</a>
+        </div>
       </div>
     </div>
-
-    <div class="prose-eureka">
-      <h2>{t(lang, 'view_about.missconduct_title')}</h2>
-      <p>{t(lang, 'view_about.missconduct_first_paragraph')}</p>
-      <p>{t(lang, 'view_about.missconduct_second_paragraph')}</p>
-      <ul class="font-semibold text-ink">
-        {items.map((n) => <li>{t(lang, `view_about.missconduct_item_${n}`)}</li>)}
-      </ul>
-      <p>{t(lang, 'view_about.missconduct_third_paragraph')} <strong class="text-ink">{t(lang, 'view_about.missconduct_fourth_paragraph')}</strong></p>
-      <p>{t(lang, 'view_about.missconduct_fifth_paragraph')}</p>
-      <dl class="card mb-5 grid max-w-md grid-cols-[auto_1fr] gap-x-4 gap-y-1">
-        <dt class="font-bold text-ink">{t(lang, 'view_about.name')}:</dt><dd>{site.misconductContact.name}</dd>
-        <dt class="font-bold text-ink">{t(lang, 'view_about.title_2')}:</dt><dd>{site.misconductContact.title}</dd>
-        <dt class="font-bold text-ink">{t(lang, 'view_about.phone')}:</dt><dd>{site.misconductContact.phone}</dd>
-      </dl>
-
-      <h2>{t(lang, 'view_about.conduct_title')}</h2>
-      <p>{t(lang, 'view_about.conduct_first_paragraph')}</p>
-      <p>{t(lang, 'view_about.conduct_second_paragraph')}</p>
-      <p>{t(lang, 'view_about.conduct_third_paragraph')}</p>
-      <a href="/docs/Ethical Conduct - Eureka.pdf" download class="btn btn-primary">{t(lang, 'learn_more')}</a>
-    </div>
-  </div>
+  </section>
 </Base>

@@ -1,30 +1,72 @@
 ---
-// Title band at the top of an inner page: the page title over the same
-// background photo the previous site used, with a dark veil so the text reads.
+// Title band at the top of an inner page (December 2026 version):
+// the page title on a soft background, with one of the cartoon children
+// and a few doodles that move. Each page gets a different child.
+// `image` is kept so pages do not need to change, but photos are no longer shown.
+import Toon from '@/components/Toon.astro';
+import pieces from '@/data/cartoons.json';
+import '@/styles/toons.css';
+
 interface Props {
   title: string;
-  image: string;
+  image?: string;
+  lead?: string;
   /** Optional breadcrumb, e.g. Home / Contact Us. The last item is the current page. */
   crumbs?: { label: string; href?: string }[];
+  /** Force a child; otherwise one is picked from the page address. */
+  kid?: 'girl-glasses' | 'boy-pencil' | 'girl-crayon' | 'boy-brush' | 'girl-chalk' | 'girl-paint';
 }
-const { title, image, crumbs } = Astro.props;
+const { title, lead, crumbs } = Astro.props;
+
+const kids = ['boy-brush', 'girl-glasses', 'girl-chalk', 'boy-pencil', 'girl-paint', 'girl-crayon'] as const;
+const sets = [
+  ['doodle-sun-cloud', 'doodle-heart-small', 'hand-orange-1'],
+  ['doodle-cat-outline', 'doodle-flower', 'hand-blue-1'],
+  ['doodle-numbers', 'doodle-heart-big', 'hand-green'],
+  ['doodle-math', 'doodle-cloud', 'hand-yellow'],
+  ['palette', 'doodle-heart-small', 'hand-pink-1'],
+  ['doodle-boat', 'doodle-flower', 'hand-orange-2'],
+] as const;
+
+// Same child for a page in both languages: pick from the address without the /es prefix.
+const address = Astro.url.pathname.replace(/^\/es(\/|$)/, '/').replace(/\/$/, '');
+const pick = [...address].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % kids.length;
+const kid = Astro.props.kid ?? kids[pick];
+const [big, small, hand] = sets[kids.indexOf(kid)];
+
+const box = pieces[kid];
+const kidWidth = Math.round(Math.min(250, (250 * box.w) / box.h));
 ---
-<section class="relative bg-ink bg-cover bg-center" style={`background-image: url('${image}')`}>
-  <div class="absolute inset-0 bg-black/45" aria-hidden="true"></div>
-  <div class="wrap relative flex min-h-[300px] flex-col items-center justify-center gap-3 py-16 text-center">
-    <h1 class="text-4xl leading-tight !text-white sm:text-5xl">{title}</h1>
-    {crumbs && (
-      <p class="text-white">
-        {crumbs.map((c, i) => (
-          <>{i > 0 && <span class="mx-2" aria-hidden="true">/</span>}{c.href ? <a class="text-white" href={c.href}>{c.label}</a> : <span>{c.label}</span>}</>
-        ))}
-      </p>
-    )}
-    <div class="mt-1 flex gap-2" aria-hidden="true">
-      <span class="h-1.5 w-10 rounded-full bg-blue"></span>
-      <span class="h-1.5 w-10 rounded-full bg-orange"></span>
-      <span class="h-1.5 w-10 rounded-full bg-sun"></span>
-      <span class="h-1.5 w-10 rounded-full bg-leaf"></span>
+<section data-stage class="relative overflow-hidden border-b border-line" style="background: linear-gradient(180deg, var(--color-blue-soft) 0%, #ffffff 130%);">
+  <div class="wrap grid items-end gap-8 lg:grid-cols-[1fr_auto]">
+    <div class="flex flex-col items-start gap-4 py-14" data-reveal>
+      {crumbs && (
+        <p class="text-sm font-semibold">
+          {crumbs.map((c, i) => (
+            <>{i > 0 && <span class="mx-2" aria-hidden="true">/</span>}{c.href ? <a href={c.href}>{c.label}</a> : <span>{c.label}</span>}</>
+          ))}
+        </p>
+      )}
+      <h1 class="text-4xl leading-[1.1] sm:text-[3.4rem]"><span class="marker">{title}</span></h1>
+      {lead && <p class="max-w-[640px] text-xl">{lead}</p>}
+      <div class="mt-1 flex gap-2" aria-hidden="true">
+        <span class="h-1.5 w-10 rounded-full bg-blue"></span>
+        <span class="h-1.5 w-10 rounded-full bg-orange"></span>
+        <span class="h-1.5 w-10 rounded-full bg-sun"></span>
+        <span class="h-1.5 w-10 rounded-full bg-leaf"></span>
+      </div>
+    </div>
+
+    <div class="toon-now relative mx-auto hidden h-[270px] w-[360px] lg:block">
+      <span class="absolute bottom-[-90px] left-[40px] size-[280px] rounded-full bg-sun-soft" aria-hidden="true"></span>
+      <Toon name={big} move="wiggle" depth={-14} style="left:0; top:22px; width:92px" delay={0.4} />
+      <Toon name={small} move="beat" depth={24} style="right:6px; top:34px; width:46px" delay={0.7} />
+      <Toon name={hand} move="stamp" depth={14} style="right:54px; top:4px; width:38px" delay={1} />
+      <Toon name={kid} kid style={`left:50%; margin-left:${-kidWidth / 2}px; bottom:0; width:${kidWidth}px`} />
     </div>
   </div>
 </section>
+
+<script>
+  import '@/scripts/toons.ts';
+</script>

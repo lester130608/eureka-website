@@ -2,6 +2,7 @@
 // Daycare rates. Amounts come from `childcare` in src/data/site.ts.
 import Base from '@/layouts/Base.astro';
 import PageHero from '@/components/PageHero.astro';
+import Cta from '@/components/Cta.astro';
 import { t, href, getLang, langPaths } from '@/i18n/ui';
 import { childcare, site } from '@/data/site';
 
@@ -15,7 +16,7 @@ const small = [
 ];
 ---
 <Base lang={lang} path="/childcare" title={t(lang, 'childcare.title')}>
-  <PageHero
+  <PageHero kid="girl-paint"
     title={t(lang, 'childcare.title')}
     image="/images/admissions-hero.jpg"
     crumbs={[{ label: t(lang, 'menu.Home'), href: href(lang, '/') }, { label: t(lang, 'parents.title'), href: href(lang, '/parents') }]}
@@ -24,7 +25,7 @@ const small = [
     <p class="mb-10 text-xl">{t(lang, 'childcare.lead')}</p>
 
     <h2 class="mb-4 text-3xl">{t(lang, 'childcare.rates').replace('{year}', childcare.year)}</h2>
-    <div class="overflow-x-auto">
+    <div class="card overflow-x-auto" data-reveal>
       <table class="w-full min-w-[480px] border-collapse text-left">
         <thead><tr class="border-b-2 border-ink text-ink">
           <th scope="col" class="py-3 pr-4">{t(lang, 'childcare.age')}</th>
@@ -59,10 +60,11 @@ const small = [
       </>
     ))}
 
-    <div class="mt-10 rounded-[14px] border border-line bg-blue-soft p-6">
+    <div class="mt-10 rounded-[20px] border border-line bg-blue-soft p-6">
       <p>{t(lang, 'childcare.help')}</p>
       <a class="btn btn-primary mt-4" href={site.phoneHref}>{t(lang, 'cta.call')}: {site.phone}</a>
     </div>
     <p class="mt-6 text-sm">{t(lang, 'childcare.license')}: {childcare.license}</p>
   </div>
+  <Cta lang={lang} kid="girl-glasses" second="call" />
 </Base>

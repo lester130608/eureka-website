@@ -45,7 +45,7 @@ const groups: { title: string; items: Item[] }[] = [
 ];
 ---
 <Base lang={lang} path="/parents" title={t(lang, 'parents.title')}>
-  <PageHero title={t(lang, 'parents.title')} image="/images/contact-hero.jpg" />
+  <PageHero kid="girl-chalk" title={t(lang, 'parents.title')} image="/images/contact-hero.jpg" />
   <div class="wrap py-14">
     <p class="mb-10 text-xl">{t(lang, 'parents.lead')}</p>
 
@@ -54,7 +54,7 @@ const groups: { title: string; items: Item[] }[] = [
         <h2 class="mb-5 text-3xl">{t(lang, group.title)}</h2>
         <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {group.items.map((item) => (
-            <li class="card flex flex-col gap-2">
+            <li class="card lift flex flex-col gap-2" data-reveal>
               <h3 class="text-xl">
                 {item.to
                   ? <a class="no-underline hover:underline" href={item.to} rel={item.external ? 'noopener' : undefined}>{t(lang, item.title)}</a>
@@ -67,7 +67,7 @@ const groups: { title: string; items: Item[] }[] = [
       </section>
     ))}
 
-    <section class="rounded-[14px] border border-line bg-blue-soft p-7">
+    <section class="rounded-[20px] border border-line bg-blue-soft p-7">
       <h2 class="mb-2 text-3xl">{t(lang, 'parents.contact')}</h2>
       <p class="mb-4">{t(lang, 'parents.contact.text')}</p>
       <div class="flex flex-wrap gap-3">

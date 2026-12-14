@@ -1,0 +1,36 @@
+---
+// Closing band used at the end of most pages: invitation to visit, with a child.
+import Toon from '@/components/Toon.astro';
+import { t, href, type Lang } from '@/i18n/ui';
+import { site } from '@/data/site';
+import pieces from '@/data/cartoons.json';
+
+interface Props {
+  lang: Lang;
+  kid?: 'girl-glasses' | 'boy-pencil' | 'girl-crayon' | 'boy-brush' | 'girl-chalk' | 'girl-paint';
+  /** Second button: the interest form (default) or the phone. */
+  second?: 'form' | 'call';
+}
+const { lang, kid = 'girl-crayon', second = 'form' } = Astro.props;
+const kw = Math.round(Math.min(200, (225 * pieces[kid].w) / pieces[kid].h));
+---
+<section class="wrap py-16">
+  <div data-stage data-reveal class="band grid items-end gap-8 bg-ink px-8 pt-12 text-white md:px-14 lg:grid-cols-[1fr_auto]">
+    <div class="flex flex-col items-start gap-4 pb-12">
+      <h2 class="text-4xl !text-white">{t(lang, 'cta.title')}</h2>
+      <p class="max-w-[520px] text-lg text-white/85">{t(lang, 'cta.text')}</p>
+      <div class="mt-2 flex flex-wrap gap-4">
+        <a href={href(lang, '/admissions') + '#visit'} class="btn btn-sun">{t(lang, 'home.cta_tour')}</a>
+        {second === 'form'
+          ? <a href={href(lang, '/admissions/apply')} class="btn border-2 border-white text-white hover:bg-white/10">{t(lang, 'cta.interest')}</a>
+          : <a href={site.phoneHref} class="btn border-2 border-white text-white hover:bg-white/10">{t(lang, 'cta.call')}: {site.phone}</a>}
+      </div>
+    </div>
+    <div class="relative mx-auto hidden h-[230px] w-[280px] lg:block">
+      <span class="absolute bottom-[-110px] left-[20px] size-[240px] rounded-full bg-white/10" aria-hidden="true"></span>
+      <Toon name="doodle-heart-small" move="beat" depth={20} style="left:10px; top:10px; width:38px" delay={0.5} />
+      <Toon name="hand-yellow" move="stamp" depth={14} style="right:14px; top:30px; width:40px" delay={0.8} />
+      <Toon name={kid} kid style={`left:50%; margin-left:${-kw / 2}px; bottom:0; width:${kw}px`} />
+    </div>
+  </div>
+</section>

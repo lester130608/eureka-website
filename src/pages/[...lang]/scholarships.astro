@@ -1,35 +1,63 @@
 ---
+// Scholarships: the ones Eureka accepts today and how the office helps to apply.
+// The list lives in src/data/site.ts (scholarships).
 import Base from '@/layouts/Base.astro';
 import PageHero from '@/components/PageHero.astro';
+import Cta from '@/components/Cta.astro';
+import Toon from '@/components/Toon.astro';
 import { t, href, getLang, langPaths } from '@/i18n/ui';
-import { scholarshipCards } from '@/data/site';
+import { scholarships, tuition, site } from '@/data/site';
 
 export const getStaticPaths = langPaths;
 const lang = getLang(Astro.params.lang);
-const s = (key: string) => t(lang, `view_scholarships.${key}`);
+const share = parseInt(tuition.scholarshipShare, 10);
 ---
-<Base lang={lang} path="/scholarships" title={s('title')}>
-  <PageHero title={s('title')} image="/images/scholarships-hero.jpg" />
-  <div class="wrap py-14">
-    <p class="mx-auto mb-10 max-w-[70ch] text-center text-lg">{s('description')}</p>
-    <ul class="grid gap-6 md:grid-cols-3">
-      {scholarshipCards.map((card) => (
-        <li class="flex flex-col overflow-hidden rounded-[14px] border border-line bg-white">
-          <img src={card.image} alt="" loading="lazy" class="aspect-[3/2] w-full object-cover" />
-          <div class="flex flex-1 flex-col items-start gap-4 p-6">
-            <h2 class="text-xl">{s(card.title)}</h2>
-            {card.text.map((key) => <p class="whitespace-pre-line">{s(key)}</p>)}
-            <a href={card.apply} target="_blank" rel="noopener" class="btn btn-primary mt-auto">{t(lang, 'apply_now')}</a>
-            {card.interestList && (
-              <p>{s('gardiner_scholarship_description2')} <a href={card.interestList} target="_blank" rel="noopener">{s('click_here')}</a></p>
-            )}
+<Base lang={lang} path="/scholarships" title={t(lang, 'sc.title')}>
+  <PageHero title={t(lang, 'sc.title')} lead={t(lang, 'sc.lead')} kid="girl-paint" />
+
+  <section class="wrap py-16">
+    <div class="mb-10 flex flex-wrap items-end justify-between gap-6" data-reveal>
+      <h2 class="text-4xl">{t(lang, 'sc.accept')}</h2>
+      <p class="flex items-baseline gap-3 rounded-full bg-sun-soft px-6 py-2">
+        <strong class="text-4xl font-extrabold text-ink">+<span data-count={share}>{share}</span>%</strong>
+        <span class="font-semibold text-ink">{t(lang, 'ab.fact4_text')}</span>
+      </p>
+    </div>
+    <ul class="grid gap-6 md:grid-cols-2">
+      {scholarships.map((s, i) => (
+        <li class="lift relative flex flex-col items-start gap-3 overflow-hidden rounded-[22px] border border-line bg-white p-7 pt-9" data-reveal style={`--rd:${(i % 2) * 0.12}s`}>
+          <span class={`absolute inset-x-0 top-0 h-2 ${s.color}`} aria-hidden="true"></span>
+          <div class="flex items-center gap-4">
+            <div class="relative size-12 shrink-0"><Toon name={s.toon} move="stamp" style="left:0; top:0; width:100%" delay={0.3 + i * 0.1} /></div>
+            <div>
+              <span class="chip">{s.codes}</span>
+              <h3 class="mt-1.5 text-2xl">{t(lang, `sc.${s.key}.name`)}</h3>
+            </div>
           </div>
+          <p>{t(lang, `sc.${s.key}.text`)}</p>
+          {s.link
+            ? <a href={s.link} target="_blank" rel="noopener" class="mt-auto font-bold">{t(lang, 'sc.official')} <span aria-hidden="true">↗</span></a>
+            : <a href={site.phoneHref} class="mt-auto font-bold">{t(lang, 'sc.ask')}: {site.phone}</a>}
         </li>
       ))}
     </ul>
-    <div class="mt-12 flex flex-col items-center gap-5 text-center">
-      <p class="max-w-[70ch] text-xl font-semibold text-ink">{s('text_bottom')}</p>
-      <a href={href(lang, '/contact')} class="btn btn-primary">{t(lang, 'menu.ContactUs')}</a>
+  </section>
+
+  <section class="bg-blue-soft">
+    <div class="wrap py-16">
+      <h2 class="mb-8 text-4xl" data-reveal>{t(lang, 'sc.how_title')}</h2>
+      <ol class="grid gap-5 md:grid-cols-3">
+        {[1, 2, 3].map((n, i) => (
+          <li class="lift flex gap-4 rounded-[20px] bg-white p-6" data-reveal style={`--rd:${i * 0.1}s`}>
+            <span class={`dot ${['bg-blue text-white', 'bg-orange text-white', 'bg-leaf text-white'][i]}`}>{n}</span>
+            <p class="text-lg text-ink">{t(lang, `sc.how${n}`)}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-8 max-w-[760px] text-[15px]" data-reveal>{t(lang, 'sc.note')}</p>
+      <a href={href(lang, '/tuition')} class="btn btn-outline mt-6 bg-white" data-reveal>{t(lang, 'hm.sch_tuition')}</a>
     </div>
-  </div>
+  </section>
+
+  <Cta lang={lang} kid="boy-brush" />
 </Base>

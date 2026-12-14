@@ -1,53 +1,43 @@
 ---
-// Footer with the same content as the previous site: logo, social links,
-// therapy contact line, menu links and the non-discrimination notice.
+// Footer: logo, social links, contact, the menu by group and the
+// non-discrimination notice.
 import { t, href, type Lang } from '@/i18n/ui';
 import { site } from '@/data/site';
+import { nav, footerExtra } from '@/data/nav';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 
-const columns = [
-  [
-    { key: 'menu.Home', path: '/' },
-    { key: 'menu.AboutUs', path: '/about' },
-    { key: 'menu.Philosophy', path: '/philosophy' },
-    { key: 'menu.Procurement', path: '/procurement' },
-    { key: 'menu.Tuition', path: '/tuition' },
-  ],
-  [
-    { key: 'menu.Theraphy', path: '/therapy' },
-    { key: 'menu.Scholarships', path: '/scholarships' },
-    { key: 'menu.Admissions', path: '/admissions' },
-    { key: 'menu.ContactUs', path: '/contact' },
-    { key: 'menu.FAQ', path: '/faq' },
-  ],
-];
+const groups = nav.filter((g) => g.items);
+const singles = [...nav.filter((g) => !g.items).map((g) => ({ key: g.key, path: g.path! })), ...footerExtra];
 ---
 <footer class="bg-blue-deep text-white">
-  <div class="wrap flex flex-col gap-8 py-14">
-    <div class="grid gap-8 md:grid-cols-[auto_1fr_auto]">
-      <div class="flex flex-col items-start gap-3">
+  <div class="wrap flex flex-col gap-10 py-14">
+    <div class="grid gap-10 lg:grid-cols-[auto_1fr]">
+      <div class="flex max-w-[320px] flex-col items-start gap-3">
         <span class="inline-flex rounded-[10px] bg-white p-2">
           <img src="/images/eureka-logo.png" alt={site.name} width="165" height="60" class="h-[60px] w-[165px] object-contain" />
         </span>
+        <span>{site.address.street}<br />{site.address.city}</span>
+        <a class="text-white" href={site.phoneHref}>{t(lang, 'footer.phone')}: {site.phone}</a>
+        <span>{t(lang, 'footer.fax')}: {site.fax}</span>
+        <a class="text-white" href={`mailto:${site.email}`}>{site.email}</a>
         <div class="flex gap-4">
           <a class="py-2 font-semibold text-white" href={site.social.facebook} rel="noopener">Facebook</a>
           <a class="py-2 font-semibold text-white" href={site.social.instagram} rel="noopener">Instagram</a>
         </div>
       </div>
-      <div class="flex flex-col gap-1.5">
-        <strong class="max-w-[420px] text-lg uppercase">{t(lang, 'foot_contact.text')}</strong>
-        <a class="text-white" href={site.phoneHref}>{t(lang, 'footer.phone')}: {site.phone}</a>
-        <span>{t(lang, 'footer.fax')}: {site.fax}</span>
-        <a class="text-white" href={`mailto:${site.email}`}>{site.email}</a>
-      </div>
-      <nav aria-label={t(lang, 'footer.links')} class="grid grid-cols-2 gap-x-10">
-        {columns.map((col) => (
+      <nav aria-label={t(lang, 'footer.links')} class="grid grid-cols-2 gap-x-8 gap-y-8 md:grid-cols-5">
+        {groups.map((g) => (
           <div class="flex flex-col">
-            {col.map((l) => <a class="py-1.5 text-white no-underline hover:underline" href={href(lang, l.path)}>{t(lang, l.key)}</a>)}
+            <strong class="mb-2 text-sm uppercase tracking-[0.08em] text-sun">{t(lang, g.key)}</strong>
+            {g.items!.map((l) => <a class="py-1.5 text-white no-underline hover:underline" href={href(lang, l.path)}>{t(lang, l.key)}</a>)}
           </div>
         ))}
+        <div class="flex flex-col">
+          <strong class="mb-2 text-sm uppercase tracking-[0.08em] text-sun">{t(lang, 'nav2.more')}</strong>
+          {singles.map((l) => <a class="py-1.5 text-white no-underline hover:underline" href={href(lang, l.path)}>{t(lang, l.key)}</a>)}
+        </div>
       </nav>
     </div>
     <p class="max-w-[900px] text-sm text-white/85">{t(lang, 'foot_contact.disclaimer')}</p>

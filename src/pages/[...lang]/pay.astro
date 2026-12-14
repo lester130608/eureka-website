@@ -13,11 +13,11 @@ const lang = getLang(Astro.params.lang);
 const options = ['tuition', 'before', 'after', 'registration', 'other'];
 ---
 <Base lang={lang} path="/pay" title={t(lang, 'pay.title')} noindex>
-  <SimpleHero title={t(lang, 'pay.title')} lead={t(lang, 'pay.lead')} />
+  <SimpleHero kid="girl-crayon" title={t(lang, 'pay.title')} lead={t(lang, 'pay.lead')} />
   <div class="wrap flex flex-col gap-7 py-14">
     <PreviewNotice lang={lang} />
     <div class="grid items-start gap-7 lg:grid-cols-[2fr_1fr]">
-      <form id="pay-form" class="card flex flex-col gap-5">
+      <form id="pay-form" class="card flex flex-col gap-5" data-reveal>
         <div class="grid gap-5 sm:grid-cols-2">
           <div class="field"><label for="p-parent">{t(lang, 'pay.parent')}</label><input class="input" id="p-parent" type="text" autocomplete="name" /></div>
           <div class="field"><label for="p-student">{t(lang, 'pay.student')}</label><input class="input" id="p-student" type="text" /></div>
@@ -40,7 +40,7 @@ const options = ['tuition', 'before', 'after', 'registration', 'other'];
         <p class="text-[15px]">{t(lang, 'pay.secure')}</p>
       </form>
       <aside class="flex flex-col gap-5">
-        <div class="rounded-[14px] bg-sun-soft p-7"><h2 class="mb-2 text-xl">{t(lang, 'pay.scholar.title')}</h2><p>{t(lang, 'pay.scholar.text')}</p></div>
+        <div class="rounded-[20px] bg-sun-soft p-7"><h2 class="mb-2 text-xl">{t(lang, 'pay.scholar.title')}</h2><p>{t(lang, 'pay.scholar.text')}</p></div>
         <div class="card">
           <h2 class="mb-3 text-xl">{t(lang, 'pay.how.title')}</h2>
           <ol class="flex list-decimal flex-col gap-2 pl-5">

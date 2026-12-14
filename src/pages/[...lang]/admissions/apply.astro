@@ -1,5 +1,7 @@
 ---
+// Interest form.
 import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
 import InterestForm from '@/components/InterestForm.astro';
 import { t, href, getLang, langPaths } from '@/i18n/ui';
 
@@ -7,18 +9,14 @@ export const getStaticPaths = langPaths;
 const lang = getLang(Astro.params.lang);
 ---
 <Base lang={lang} path="/admissions/apply" title={t(lang, 'interest_form.page_title')}>
-  <div class="bg-blue-soft">
-    <div class="wrap flex max-w-[860px] flex-col gap-3 py-12">
-      <p>
-        <a href={href(lang, '/')}>{t(lang, 'menu.Home')}</a><span class="mx-2" aria-hidden="true">/</span>
-        <a href={href(lang, '/admissions')}>{t(lang, 'menu.Admissions')}</a><span class="mx-2" aria-hidden="true">/</span>
-        <span>{t(lang, 'interest_form.page_title')}</span>
-      </p>
-      <h1 class="text-4xl leading-tight sm:text-5xl">{t(lang, 'interest_form.page_title')}</h1>
-      <p class="text-xl">{t(lang, 'interest_form.page_subtitle')}</p>
-    </div>
-  </div>
+  <PageHero kid="boy-pencil"
+    title={t(lang, 'interest_form.page_title')}
+    lead={t(lang, 'interest_form.page_subtitle')}
+    crumbs={[{ label: t(lang, 'nav2.admissions'), href: href(lang, '/admissions') }, { label: t(lang, 'interest_form.page_title') }]}
+  />
   <div class="wrap max-w-[860px] py-14">
-    <InterestForm lang={lang} />
+    <div class="card" data-reveal>
+      <InterestForm lang={lang} />
+    </div>
   </div>
 </Base>
